@@ -636,6 +636,9 @@ def main():
         scan = [schedule_attempt(L, W, rng) for _ in range(min(args.tries, 40))]
         if any(not a.unscheduled for a in scan):
             scan += [schedule_attempt(L, W, rng) for _ in range(max(0, args.tries - 40))]
+            # one extra week can remove ground repeats; keep whichever scores better
+            if W + 1 <= L.max_weeks and min(a.score for a in scan if not a.unscheduled) % 10000 >= 100:
+                scan += [schedule_attempt(L, W + 1, rng) for _ in range(args.tries // 2)]
             best = scan
             break
         best = scan
