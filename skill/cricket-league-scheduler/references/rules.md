@@ -1,0 +1,36 @@
+# League scheduling rules
+
+Rules marked **hard** are never broken. Rules marked **soft** are met wherever possible, and any miss is reported in the checks.
+
+## Fixtures
+1. **Hard.** Fixtures come from the format. In a round robin, every pair of teams in a group plays `rounds` times (1 = single, 2 = double).
+2. **Hard.** A team plays no more than its games-per-day limit on any date. Teams can have their own limits through special requests.
+3. **Hard.** A team never has two games in the same date and time slot.
+4. **Hard.** The same two teams never meet twice on the same date.
+5. **Hard.** A team plays no games in its off week.
+6. **Hard.** No games are scheduled on blocked dates, or on dates a team has marked unavailable (for that team).
+
+## Grounds
+7. **Soft (high priority).** A team doesn't play on the same ground again until it has played on every ground once. After that, the rotation starts over.
+8. **Soft.** Each team's games are spread evenly across the grounds (within ±1 per ground).
+9. **Soft.** Each ground hosts an even share of the league's games, within ±1 per available slot. Grounds with more slots host more games.
+10. **Soft.** A preferred ground is favored for that team, and an avoided ground is used for it only if there's no other option.
+
+## Off week and umpiring
+11. **Hard.** Each team gets `off_weeks_per_team` off weeks (default 1). Off weeks are spread across the season so that every week has teams available to umpire.
+12. **Target.** Each team's umpiring duties equal the number of games it plays. If Kestrels play 5 games, they do 5 umpiring duties.
+13. With 2 umpiring slots per game, rule 12 balances exactly: total duties = 2 × games = total games played. With any other number of umpires per game, the totals can't match exactly. In that case each team's duties are kept in proportion to its games, and the check reports the gap.
+14. **Hard.** A team never umpires a game it plays in, or a game in the same date and time slot as one of its own games.
+15. **Hard (default).** The two umpiring slots of a game go to two different teams. Set `distinct_umpire_teams: false` to allow one team to send both umpires.
+16. **Umpiring mode** (which teams are chosen, in order of preference):
+    - `off_week_first` (default): teams in their off week first, then teams playing the same day at the same ground, then other teams that are free at that time.
+    - `off_week_only`: only teams in their off week. This can leave slots unfilled if few teams are off that week.
+    - `any_free`: any team that is free at that time, with no preference.
+
+## Checks run on every schedule
+- All fixtures scheduled.
+- No team double-booked; no team over its daily limit.
+- Ground rotation (rule 7): number of repeats.
+- Ground balance per team (rule 8) and per ground (rule 9).
+- Umpiring: every slot filled, and each team's duties compared with its games played.
+- Special requests: each one met or listed as not met.
