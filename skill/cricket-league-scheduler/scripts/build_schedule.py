@@ -288,21 +288,72 @@ def schedule_attempt(L, W, rng):
                     place(a, b, date, tm, gname)
                     open_g.remove(gname)
 
-    A.games = sorted(games, key=lambda g: (g["date"], g["time"], g["ground"]))
+    games.sort(key=lambda g: (g["date"], g["time"], g["ground"]))
+    repair_grounds(L, games)
+    A.games = games
     A.unscheduled = remaining
-    A.repeats = repeats
+    ev = eval_grounds(L, games)
+    A.repeats = ev["repeats"]
     A.weeks_used = max((L.week_of(g["date"]) for g in games), default=0)
     A.gcap = dict(gcap)
-    # imbalance measures
-    imb_team = 0
-    for t in L.teams:
-        vals = [tg[t][g] for g in L.ground_names if g not in L.avoid[t]]
-        if vals:
-            imb_team += max(vals) - min(vals) - 1 if max(vals) - min(vals) > 1 else 0
-    A.imb_team = imb_team
-    A.score = (len(remaining) * 10000 + len(repeats) * 100 + imb_team * 10
-               + A.weeks_used * 20 + sum(tg[t][g] for t in L.teams for g in L.avoid[t]) * 50)
+    A.score = (len(remaining) * 10000 + len(ev["repeats"]) * 100 + ev["imb"] * 10
+               + A.weeks_used * 20 + ev["avoid"] * 150)
     return A
+
+
+def eval_grounds(L, games):
+    """Ground rotation repeats, per-team imbalance and avoided-ground use for a game list."""
+    all_g = set(L.ground_names)
+    cycle = defaultdict(set)
+    tg = defaultdict(lambda: defaultdict(int))
+    repeats = []
+    avoid = 0
+    for g in sorted(games, key=lambda g: (g["date"], g["time"])):
+        gn = g["ground"]
+        for t in (g["team1"], g["team2"]):
+            if gn in cycle[t]:
+                repeats.append((t, gn, g["date"]))
+                cycle[t] = set()
+            cycle[t].add(gn)
+            if cycle[t] >= (all_g - L.avoid[t] or all_g):
+                cycle[t] = set()
+            tg[t][gn] += 1
+            if gn in L.avoid[t]:
+                avoid += 1
+    imb = 0
+    for t in L.teams:
+        vals = [tg[t][x] for x in L.ground_names if x not in L.avoid[t]]
+        if vals and max(vals) - min(vals) > 1:
+            imb += max(vals) - min(vals) - 1
+    return {"repeats": repeats, "imb": imb, "avoid": avoid}
+
+
+def repair_grounds(L, games, rounds=4):
+    """Swap grounds between unlocked games in the same date/time slot when it reduces
+    ground repeats, avoided-ground use and imbalance."""
+    def cost():
+        e = eval_grounds(L, games)
+        return len(e["repeats"]) * 100 + e["avoid"] * 150 + e["imb"] * 10
+    slots = defaultdict(list)
+    for g in games:
+        if not g["locked"]:
+            slots[(g["date"], g["time"])].append(g)
+    cur = cost()
+    if cur == 0:
+        return
+    for _ in range(rounds):
+        improved = False
+        for gl in slots.values():
+            for x, y in itertools.combinations(gl, 2):
+                x["ground"], y["ground"] = y["ground"], x["ground"]
+                c = cost()
+                if c < cur:
+                    cur = c
+                    improved = True
+                else:
+                    x["ground"], y["ground"] = y["ground"], x["ground"]
+        if not improved or cur == 0:
+            break
 
 
 # --------------------------------------------------------------------------- umpiring
