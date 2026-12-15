@@ -507,8 +507,7 @@ def run_checks(L, A):
     add("No games in off week", not offp, "; ".join(f"{t} on {g['date']}" for g, t in offp) or "OK")
 
     add("Ground rotation (no repeat before all grounds played)", not A.repeats,
-        "; ".join(f"{t} repeats {gn} on {dd}" for t, gn, dd in A.repeats) or "OK",
-        None if not A.repeats else "WARN")
+        "; ".join(f"{t} repeats {gn} on {dd}" for t, gn, dd in A.repeats) or "OK")
 
     tg = defaultdict(lambda: defaultdict(int))
     gt = defaultdict(int)

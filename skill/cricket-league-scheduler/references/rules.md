@@ -11,7 +11,7 @@ Rules marked **hard** are never broken. Rules marked **soft** are met wherever p
 6. **Hard.** No games are scheduled on blocked dates, or on dates a team has marked unavailable (for that team).
 
 ## Grounds
-7. **Soft (high priority).** A team doesn't play on the same ground again until it has played on every ground once. After that, the rotation starts over.
+7. **Strict.** A team doesn't play on the same ground again until it has played on every ground once. After that, the rotation starts over. If any other ground is available, the same ground is never repeated. The scheduler swaps grounds between games in the same slot, or adds a week, before it allows a repeat. A repeat is allowed only when no other ground can be used, and every repeat is reported in the checks with the team, ground and date. Grounds a team asked to avoid are left out of its rotation.
 8. **Soft.** Each team's games are spread evenly across the grounds (within ±1 per ground).
 9. **Soft.** Each ground hosts an even share of the league's games, within ±1 per available slot. Grounds with more slots host more games.
 10. **Soft.** A preferred ground is favored for that team, and an avoided ground is used for it only if there's no other option.

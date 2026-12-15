@@ -47,7 +47,7 @@ The script builds the fixtures and assigns off weeks, dates, slots and grounds. 
 
 Read the `Checks` section of the output. For each check that failed:
 - **Unscheduled fixtures**: the script already adds weeks automatically. If fixtures are still missing, the inputs can't fit (for example, too few slots for the games-per-day limit). Explain why and suggest a change: more slots, a higher games-per-day limit, or a longer season.
-- **Ground repeat before full rotation**: run again with more `--tries`. If it still fails, report which team and which ground.
+- **Ground repeat before full rotation**: a team may not repeat a ground while another ground is available. Run again with `--tries 1000`. If it still fails, report which team, ground and date, and suggest adding a ground slot or a week.
 - **Umpiring shortfall**: usually caused by `off_week_only` mode or too few off teams in a week. Suggest `off_week_first`, or more off weeks per team.
 - **Special request not met**: list it with the reason.
 
