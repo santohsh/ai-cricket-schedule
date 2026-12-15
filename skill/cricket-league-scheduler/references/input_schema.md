@@ -26,6 +26,8 @@
   "distinct_umpire_teams": true,
   "off_weeks_per_team": 1,
   "max_weeks": 40,                // safety limit on season length
+  "fixed_home_away": false,       // true only if the user's fixtures already set home/away
+                                  // (team1 = home). Otherwise the script balances it.
   "special_requests": [
     {"team": "Kestrels", "type": "unavailable_dates",  "dates": ["2027-01-16"]},
     {"team": "Falcons",   "type": "unavailable_weeks",  "weeks": [3]},

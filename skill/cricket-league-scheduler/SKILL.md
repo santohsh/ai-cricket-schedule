@@ -7,6 +7,13 @@ description: Build a cricket league schedule from the league format, team groups
 
 Builds a full season schedule for a cricket league. It covers fixtures, dates, time slots, grounds, each team's off week and umpiring assignments. Then it checks the result against the league rules before delivering it.
 
+## No guesswork
+
+Every part of the schedule follows a written rule, and nothing is decided by guessing:
+- **Inputs**: if a required input is missing or unclear, ask. Don't assume a team list, group split, ground, date or limit. If a default is used for an optional item, say so in the confirmation summary.
+- **Schedule**: fixtures, dates, grounds, home/away and umpires all come from `scripts/build_schedule.py`. Never write or change rows by hand. Change the config and run the script again.
+- **Results**: report what the checks say. Don't say a rule is met unless its check passed.
+
 The full rule set is in `references/rules.md`. The input format is in `references/input_schema.md`.
 
 ## Step 1: Collect the inputs
@@ -41,11 +48,12 @@ Write the inputs to `league_config.json`, following `references/input_schema.md`
 python3 scripts/build_schedule.py league_config.json --out schedule.xlsx --json schedule.json --tries 300
 ```
 
-The script builds the fixtures and assigns off weeks, dates, slots and grounds. It tries many random arrangements and keeps the best one, assigns umpires with a min-cost flow, and runs every check. It prints a summary of the checks.
+The script builds the fixtures and assigns off weeks, dates, slots and grounds. It also sets home and away so each team has half its games at home. The first-named team is home: "Kestrels vs Harbour XI" means Kestrels are home and Harbour XI are away. It tries many random arrangements and keeps the best one, assigns umpires with a min-cost flow, and runs every check. It prints a summary of the checks.
 
 ## Step 4: Review the checks
 
 Read the `Checks` section of the output. For each check that failed:
+- **Home/away balance**: this should only fail when locked games or `fixed_home_away` force an imbalance. Name the team and its counts.
 - **Unscheduled fixtures**: the script already adds weeks automatically. If fixtures are still missing, the inputs can't fit (for example, too few slots for the games-per-day limit). Explain why and suggest a change: more slots, a higher games-per-day limit, or a longer season.
 - **Ground repeat before full rotation**: a team may not repeat a ground while another ground is available. Run again with `--tries 1000`. If it still fails, report which team, ground and date, and suggest adding a ground slot or a week.
 - **Umpiring shortfall**: usually caused by `off_week_only` mode or too few off teams in a week. Suggest `off_week_first`, or more off weeks per team.

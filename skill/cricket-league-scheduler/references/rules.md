@@ -10,6 +10,12 @@ Rules marked **hard** are never broken. Rules marked **soft** are met wherever p
 5. **Hard.** A team plays no games in its off week.
 6. **Hard.** No games are scheduled on blocked dates, or on dates a team has marked unavailable (for that team).
 
+## Home and away
+H1. **Hard.** In every fixture, the team named first is the home team and the team named second is the away team. "Kestrels vs Harbour XI" means Kestrels are home and Harbour XI are away. The schedule shows this in the Match, Home team and Away team columns.
+H2. **Hard.** Each team plays half its games at home and half away. A team with 6 games has 3 home and 3 away. When a team's game count is odd (7, say), the split is 4 and 3, never wider.
+H3. **Hard.** When two teams meet more than once (double round robin), each hosts the other an equal number of times. In a double round robin, each team hosts the other once.
+H4. Home/away is calculated by the script, never picked by hand or guessed. Locked games keep their given order, and the other games are balanced around them. Set `fixed_home_away: true` only when the user supplies fixtures with home and away already decided.
+
 ## Grounds
 7. **Strict.** A team doesn't play on the same ground again until it has played on every ground once. After that, the rotation starts over. If any other ground is available, the same ground is never repeated. The scheduler swaps grounds between games in the same slot, or adds a week, before it allows a repeat. A repeat is allowed only when no other ground can be used, and every repeat is reported in the checks with the team, ground and date. Grounds a team asked to avoid are left out of its rotation.
 8. **Soft.** Each team's games are spread evenly across the grounds (within ±1 per ground).
@@ -30,6 +36,7 @@ Rules marked **hard** are never broken. Rules marked **soft** are met wherever p
 ## Checks run on every schedule
 - All fixtures scheduled.
 - No team double-booked; no team over its daily limit.
+- Home/away balance: each team's home and away counts differ by at most 1.
 - Ground rotation (rule 7): number of repeats.
 - Ground balance per team (rule 8) and per ground (rule 9).
 - Umpiring: every slot filled, and each team's duties compared with its games played.
