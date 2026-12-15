@@ -356,6 +356,77 @@ def repair_grounds(L, games, rounds=4):
             break
 
 
+# --------------------------------------------------------------------------- home / away
+def balance_home_away(L, games):
+    """Orient games so each team has half its games at home (team1) and half away (team2),
+    within 1 when a team plays an odd number of games. Repeat meetings of the same pair are
+    split evenly home/away first; the rest are oriented along Euler circuits, which gives
+    every team |home - away| <= 1. Locked games keep their given order."""
+    if L.cfg.get("fixed_home_away"):
+        return
+    free = [g for g in games if not g["locked"]]
+    bypair = defaultdict(list)
+    for g in free:
+        bypair[tuple(sorted((g["team1"], g["team2"])))].append(g)
+    rest = []
+    for (a, b), gl in bypair.items():
+        gl.sort(key=lambda g: (g["date"], g["time"]))
+        k = len(gl) // 2 * 2
+        for i, g in enumerate(gl[:k]):
+            g["team1"], g["team2"] = (a, b) if i % 2 == 0 else (b, a)
+        rest += gl[k:]
+    # Euler orientation on remaining games (a dummy node pairs up odd-degree teams)
+    DUMMY = None
+    adj = defaultdict(list)  # node -> list of edge ids
+    edges = []  # [u, v, game or None, used]
+    for g in rest:
+        u, v = g["team1"], g["team2"]
+        edges.append([u, v, g, False])
+        adj[u].append(len(edges) - 1)
+        adj[v].append(len(edges) - 1)
+    for t in [t for t in list(adj) if len(adj[t]) % 2]:
+        edges.append([t, DUMMY, None, False])
+        adj[t].append(len(edges) - 1)
+        adj[DUMMY].append(len(edges) - 1)
+    ptr = defaultdict(int)
+    for start in list(adj):
+        stack = [start]
+        while stack:
+            u = stack[-1]
+            while ptr[u] < len(adj[u]) and edges[adj[u][ptr[u]]][3]:
+                ptr[u] += 1
+            if ptr[u] == len(adj[u]):
+                stack.pop()
+                continue
+            e = edges[adj[u][ptr[u]]]
+            e[3] = True
+            v = e[1] if e[0] == u else e[0]
+            if e[2] is not None:  # traverse u -> v: u is home
+                e[2]["team1"], e[2]["team2"] = u, v
+            stack.append(v)
+    # local fix pass (matters only when locked games are present)
+    def imb():
+        h = defaultdict(int)
+        for g in games:
+            h[g["team1"]] += 1
+            h[g["team2"]] -= 1
+        return h
+    for _ in range(3):
+        h = imb()
+        changed = False
+        for g in free:
+            a, b = g["team1"], g["team2"]
+            before = max(abs(h[a]) - 1, 0) + max(abs(h[b]) - 1, 0)
+            after = max(abs(h[a] - 2) - 1, 0) + max(abs(h[b] + 2) - 1, 0)
+            if after < before:
+                g["team1"], g["team2"] = b, a
+                h[a] -= 2
+                h[b] += 2
+                changed = True
+        if not changed:
+            break
+
+
 # --------------------------------------------------------------------------- umpiring
 def min_cost_flow(n, edges, s, t, need):
     """edges: list of [u, v, cap, cost]. Returns (flow, cost, edge flows)."""
@@ -488,7 +559,7 @@ def run_checks(L, A):
 
     add("All fixtures scheduled", not A.unscheduled,
         f"{len(A.games)} games scheduled" if not A.unscheduled else
-        f"{len(A.unscheduled)} not scheduled: " + "; ".join(f"{a} v {b}" for a, b in A.unscheduled))
+        f"{len(A.unscheduled)} not scheduled: " + "; ".join(f"{a} vs {b}" for a, b in A.unscheduled))
 
     busy = defaultdict(int)
     day = defaultdict(int)
@@ -501,6 +572,15 @@ def run_checks(L, A):
     over = [(t, dd, n) for (t, dd), n in day.items() if n > L.limit(t, dd)]
     add("Games-per-day limits", not over,
         "; ".join(f"{t} plays {n} on {dd} (limit {L.limit(t, dd)})" for t, dd, n in over) or "OK")
+
+    home = defaultdict(int)
+    away = defaultdict(int)
+    for g in A.games:
+        home[g["team1"]] += 1
+        away[g["team2"]] += 1
+    hb = [f"{t}: {home[t]} home, {away[t]} away" for t in L.teams if abs(home[t] - away[t]) > 1]
+    add("Home/away balance (half home, half away)", not hb,
+        "; ".join(hb) or "Every team has half its games at home (within 1 when its game count is odd)")
 
     offp = [(g, t) for g in A.games for t in (g["team1"], g["team2"])
             if L.week_of(g["date"]) in A.off[t] and not g["locked"]]
@@ -573,14 +653,15 @@ def run_checks(L, A):
 # --------------------------------------------------------------------------- output
 def build_tables(L, A, checks):
     ump_cols = [f"Umpire {i + 1}" for i in range(L.ump_n)]
-    sched_cols = ["Game", "Week", "Date", "Day", "Time", "Ground", "Group", "Team 1", "Team 2"] + ump_cols
+    sched_cols = ["Game", "Week", "Date", "Day", "Time", "Ground", "Group", "Match",
+                  "Home team", "Away team"] + ump_cols
     sched = []
     for i, g in enumerate(A.games, 1):
         g1, g2 = L.team_group[g["team1"]], L.team_group[g["team2"]]
         u = g["umpires"] + [""] * (L.ump_n - len(g["umpires"]))
         sched.append([i, L.week_of(g["date"]), g["date"].isoformat(), DAYS[g["date"].weekday()],
                       g["time"], g["ground"], g1 if g1 == g2 else f"{g1}/{g2}",
-                      g["team1"], g["team2"]] + u)
+                      f"{g['team1']} vs {g['team2']}", g["team1"], g["team2"]] + u)
 
     tg = defaultdict(lambda: defaultdict(int))
     for g in A.games:
@@ -589,9 +670,12 @@ def build_tables(L, A, checks):
     rep = defaultdict(int)
     for t, _, _ in A.repeats:
         rep[t] += 1
-    team_cols = ["Team", "Group", "Games played", "Umpiring duties", "Difference", "Off week(s)"] + \
+    hm = defaultdict(int)
+    for g in A.games:
+        hm[g["team1"]] += 1
+    team_cols = ["Team", "Group", "Games played", "Home", "Away", "Umpiring duties", "Difference", "Off week(s)"] + \
                 [f"Games at {gn}" for gn in L.ground_names] + ["Ground repeats"]
-    team_rows = [[t, L.team_group[t], A.played[t], A.duties[t], A.duties[t] - A.played[t] if L.ump_n == 2
+    team_rows = [[t, L.team_group[t], A.played[t], hm[t], A.played[t] - hm[t], A.duties[t], A.duties[t] - A.played[t] if L.ump_n == 2
                   else round(A.duties[t] - A.ump_target[t], 1),
                   ", ".join(str(w) for w in sorted(A.off[t]))] +
                  [tg[t][gn] for gn in L.ground_names] + [rep[t]] for t in L.teams]
@@ -609,7 +693,7 @@ def build_tables(L, A, checks):
     for i, g in enumerate(A.games, 1):
         for u in g["umpires"]:
             duty_rows.append([u, i, L.week_of(g["date"]), g["date"].isoformat(), g["time"], g["ground"],
-                              f"{g['team1']} v {g['team2']}",
+                              f"{g['team1']} vs {g['team2']}",
                               "Off week" if L.week_of(g["date"]) in A.off[u] else "Playing week"])
     duty_rows.sort(key=lambda r: (r[0], r[3], r[4]))
 
@@ -704,6 +788,7 @@ def main():
         assign_umpires(L, a)
         a.total = a.score + a.ump_unfilled * 500 + a.ump_dev * 30
     A = min(cands, key=lambda a: a.total)
+    balance_home_away(L, A.games)
     checks = run_checks(L, A)
     tables = build_tables(L, A, checks)
 
