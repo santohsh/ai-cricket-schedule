@@ -782,6 +782,14 @@ def main():
             break
         best = scan
         W += 1
+    # strict ground rotation: if the best schedule still repeats a ground, keep searching
+    # (more tries at the same length, then one or two extra weeks) before accepting it
+    W_used = W
+    for extra in (0, 1, 2):
+        ok = [a for a in best if not a.unscheduled and not a.repeats]
+        if ok or W_used + extra > L.max_weeks:
+            break
+        best += [schedule_attempt(L, W_used + extra, rng) for _ in range(args.tries)]
     best.sort(key=lambda a: a.score)
     cands = best[:8]
     for a in cands:
