@@ -220,7 +220,7 @@ def schedule_attempt(L, W, rng):
                 repeats.append((t, gname, date))
                 cycle[t] = set()
             cycle[t].add(gname)
-            if cycle[t] >= all_g:
+            if cycle[t] >= (all_g - L.avoid[t] or all_g):
                 cycle[t] = set()
             played[t] += 1
             daycount[(t, date)] += 1
@@ -248,10 +248,9 @@ def schedule_attempt(L, W, rng):
                 gl = slots[date][tm]
                 for gname in gl:
                     gcap[gname] += 1
-                order = sorted(gl, key=lambda g: (gtotal[g] / max(gcap[g], 1), rng.random()))
-                for gname in order:
-                    if (date, tm, gname) in taken or not remaining:
-                        continue
+                open_g = [g for g in gl if (date, tm, g) not in taken]
+                # pick the best (fixture, ground) pair across all grounds of this slot, repeat
+                while open_g and remaining:
                     best = None
                     for i, (a, b) in enumerate(remaining):
                         ok = True
@@ -263,25 +262,31 @@ def schedule_attempt(L, W, rng):
                                 break
                         if not ok or (frozenset((a, b)), date) in pairday:
                             continue
-                        s = 0.0
+                        base = 0.0
                         for t in (a, b):
-                            if gname in cycle[t]:
-                                s += 100
-                            if gname in L.avoid[t]:
-                                s += 60
-                            if gname in L.pref[t]:
-                                s -= 8
-                            s += 3 * tg[t][gname]
-                            s -= 4 * rem[t]
-                            s += 1.5 * played[t]
+                            base -= 4 * rem[t]
+                            base += 1.5 * played[t]
                             if daycount[(t, date)] > 0:
-                                s -= 3
-                        s += rng.random() * 2
-                        if best is None or s < best[0]:
-                            best = (s, i)
-                    if best:
-                        a, b = remaining.pop(best[1])
-                        place(a, b, date, tm, gname)
+                                base -= 3
+                        for gname in open_g:
+                            s = base + 2 * gtotal[gname] / max(gcap[gname], 1)
+                            for t in (a, b):
+                                if gname in cycle[t]:
+                                    s += 100
+                                if gname in L.avoid[t]:
+                                    s += 150
+                                if gname in L.pref[t]:
+                                    s -= 8
+                                s += 3 * tg[t][gname]
+                            s += rng.random() * 2
+                            if best is None or s < best[0]:
+                                best = (s, i, gname)
+                    if not best:
+                        break
+                    _, i, gname = best
+                    a, b = remaining.pop(i)
+                    place(a, b, date, tm, gname)
+                    open_g.remove(gname)
 
     A.games = sorted(games, key=lambda g: (g["date"], g["time"], g["ground"]))
     A.unscheduled = remaining
