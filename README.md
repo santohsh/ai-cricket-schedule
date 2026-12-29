@@ -1,2 +1,111 @@
-# ai-cricket-schedule
-Complex Cricket Schedule developed with help of AI. It used to take 20-30 days to develop the league schedule before using AI and now it takes about 2 days with all checks and validations passed.
+# Cricket League Scheduler
+
+A constraint-based scheduler for amateur cricket leagues. It's packaged as a **Claude skill**: a set of instructions plus a Python scheduling engine. It turns a league's format, team groups, grounds and games-per-day limits into a full season schedule covering fixtures, dates, time slots, grounds, home/away, off weeks and umpiring duties. Every schedule is checked against the league's rules before it's delivered.
+
+It was built in a short, AI-assisted development session. The domain expert (the league organizer) set the requirements and steered decisions, and Claude (Anthropic) drafted the design, wrote the code, and ran and checked the tests. See [docs/07-generative-ai-usage.md](docs/07-generative-ai-usage.md) and [docs/08-human-oversight-and-decisions.md](docs/08-human-oversight-and-decisions.md).
+
+> **Scope note.** This repository holds only what was actually built. Proposed work is marked as such and kept in [docs/09-limitations-and-roadmap.md](docs/09-limitations-and-roadmap.md). Defects found while preparing this repository are documented there too. They have not been fixed, so the code stays exactly as it was built.
+
+---
+
+## What it does (existing functionality)
+
+| Capability | How it's done |
+|---|---|
+| Builds fixtures | Single or double round robin within groups, optional cross-group games, or a custom fixture list |
+| Assigns dates, slots and grounds | Randomized greedy construction with scoring, many restarts, and the best attempt kept |
+| Strict ground rotation | A team doesn't repeat a ground until it has played on every ground, if another ground is available. A local swap repair runs, and extra weeks are added before a repeat is accepted |
+| Balanced grounds | Each team's games and the league's games are spread evenly across grounds |
+| Off weeks | Each team gets N off weeks (default 1), spread across the season |
+| Umpiring | Umpiring duties equal games played. Assigned by a **min-cost network flow** that prefers off-week teams |
+| Home/away | First-named team is home. Each team has half its games at home, within 1. Assigned by pairing repeat fixtures and orienting the rest along **Euler circuits** |
+| Special requests | Unavailable dates and weeks, preferred and avoided grounds, fixed off week, per-team games-per-day limits, locked games |
+| Validation | 10+ automated checks, plus a PASS, FAIL or WARN line for each special request |
+| Output | Excel workbook with 5 sheets (Schedule, Team Summary, Ground Summary, Umpiring Duties, Checks), plus JSON |
+| AI workflow | `SKILL.md` tells Claude to collect inputs, ask about anything missing ("no guesswork"), confirm, run the engine, report every failed check and deliver |
+
+## Repository layout
+
+```
+cricket-league-scheduler/
+├── README.md                          ← you are here
+├── requirements.txt                   ← Python dependency (openpyxl)
+├── reproduce.sh                       ← runs every example (added during packaging)
+├── PACKAGING_NOTES.md                 ← what was anonymized, added or left unchanged
+├── skill/cricket-league-scheduler/    ← the Claude skill, as built in the project
+│   ├── SKILL.md                       ← AI workflow instructions
+│   ├── references/rules.md            ← full scheduling rules
+│   ├── references/input_schema.md     ← config file format
+│   ├── templates/league_config_example.json
+│   └── scripts/build_schedule.py      ← scheduling engine (816 lines, Python 3)
+├── examples/
+│   ├── configs/                       ← 5 anonymized sample leagues
+│   ├── edge_cases/                    ← 10 edge-case configs
+│   └── outputs/                       ← generated .xlsx, .json and console .log for each
+└── docs/
+    ├── 01-business-problem-and-objectives.md
+    ├── 02-requirements.md
+    ├── 03-scheduling-rules-and-traceability.md
+    ├── 04-architecture-and-data-flow.md
+    ├── 05-algorithms-and-optimization.md
+    ├── 06-validation-and-testing.md
+    ├── 07-generative-ai-usage.md
+    ├── 08-human-oversight-and-decisions.md
+    ├── 09-limitations-and-roadmap.md
+    └── 10-development-history.md
+```
+
+## Quick start
+
+Requirements: Python 3 (developed and tested only on Python 3.13; older versions not tested) and `openpyxl` (tested with 3.1.5).
+
+```bash
+pip install -r requirements.txt
+
+# run one league
+python3 skill/cricket-league-scheduler/scripts/build_schedule.py \
+    examples/configs/02_16_teams_double_rr.json \
+    --out schedule.xlsx --json schedule.json --tries 300
+
+# regenerate every sample and edge-case output in examples/outputs/
+./reproduce.sh
+```
+
+Options: `--tries N` (random restarts per season length, default 300), `--seed N` (default 7; the same seed and input give identical output), `--out` (xlsx path), `--json` (JSON path).
+
+Exit codes: `0` means a schedule was written (check the `Checks` sheet for FAIL or WARN lines), `2` means a config error with a readable message, and `1` means an unhandled error (see the known defects).
+
+### Use as a Claude skill
+Add the `skill/cricket-league-scheduler/` folder as a skill in Claude. Then ask for a league schedule. Claude asks for any missing inputs, confirms a summary, runs the engine, and reports the checks.
+
+## Sample results (from `./reproduce.sh` during packaging)
+
+Measured on a cloud workspace with 2 CPU cores, `--tries 300`, seed 7.
+
+| Config | Teams / games | Season | All checks | Run time |
+|---|---|---|---|---|
+| 01 small league | 12 / 30 | 4 weeks | PASS (1 INFO) | 1.3 s |
+| 02 double round robin + requests | 16 / 112 | 11 weeks | PASS (1 INFO) | 13.7 s |
+| 03 `off_week_only` umpiring | 16 / 112 | 11 weeks | **FAIL**: 61 umpiring slots unfilled (expected, see docs) | 13.4 s |
+| 04 one umpire per game | 16 / 112 | 11 weeks | PASS (2 INFO) | 13.6 s |
+| 05 odd game counts | 16 / 57 | 5 weeks | PASS (1 INFO) | 3.7 s |
+
+These are the only performance figures in this repo. No benchmarks against other tools were run. Full results, including the 10 edge cases, are in [docs/06-validation-and-testing.md](docs/06-validation-and-testing.md).
+
+## Key design ideas
+
+- **Separation of concerns.** The LLM handles the conversation: collecting inputs, turning free-text requests into structured ones, explaining results. A deterministic engine makes every scheduling decision. The skill forbids hand-editing schedule rows.
+- **Hard rules versus soft goals.** Hard rules are filters in the construction step. Soft goals are weighted penalties in a scoring function.
+- **Exact sub-problems are solved exactly.** Umpire assignment (min-cost flow) and home/away balance (Euler orientation) have clean combinatorial structure and are solved exactly once the fixtures are placed.
+- **Validation is independent of construction.** `run_checks` recomputes every rule from the final schedule instead of trusting the construction step's bookkeeping.
+
+## Known limitations (summary)
+
+Details are in [docs/09-limitations-and-roadmap.md](docs/09-limitations-and-roadmap.md).
+- Heuristic search: no proof of optimality, and the season can grow by up to 4 weeks to avoid ground repeats.
+- Two defects were found during packaging: a crash when `max_weeks` is below the estimate, and off weeks that can fall after the season ends.
+- Knockout stages and spreadsheet input are mentioned in the design but **not implemented**.
+- There's no automated unit test suite. Validation is the built-in checks plus the example runs.
+
+## License
+No license has been chosen yet. Add one before publishing (see PACKAGING_NOTES.md).

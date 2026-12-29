@@ -1,0 +1,31 @@
+# Packaging notes
+
+This file says exactly what was done when the project was turned into this repository, so readers can tell original work from packaging work.
+
+## Unchanged from the project
+- `skill/cricket-league-scheduler/scripts/build_schedule.py`: **byte-for-byte as built**. Known defects are documented, not fixed (docs/06 §6.6).
+- The structure and wording of `SKILL.md`, `references/rules.md`, `references/input_schema.md` and `templates/league_config_example.json`, except for the name changes below.
+
+## Anonymized
+Names supplied by the league organizer during the project were replaced in the docs, templates and examples:
+
+| Original kind | Replaced with |
+|---|---|
+| A real ground name used by the organizer | `Ground A` |
+| Two team names used in the organizer's examples | `Kestrels`, `Harbour XI` |
+| League name tied to the organizer's city | `Example Cricket League 2027` |
+
+Other team names (Falcons, Eagles, Lions, …) and grounds B and C were invented placeholders from the start. The project contained no personal names, emails, phone numbers, addresses, credentials or API keys. Machine-specific file paths were removed from the console logs.
+
+## Added during packaging (not part of the original project)
+- `README.md`, everything in `docs/`, this file, `requirements.txt`, `.gitignore`.
+- `reproduce.sh`: a small runner for all examples.
+- `examples/configs/02–05`: recreations of the configs used in the project's test runs, with anonymized names. `01` is the skill's template.
+- `examples/edge_cases/e01–e10`: new edge-case configs, written to probe validation.
+- `examples/outputs/`: regenerated with the unchanged engine during packaging.
+
+## Before publishing: for the repository owner
+- [ ] Choose and add a `LICENSE` (none has been chosen).
+- [ ] Add your name and contact details to the README if you want them there.
+- [ ] Optional: fix D1–D4 in a separate, clearly labeled commit, so the history shows the original code and then the fixes.
+- [ ] Optional: run on a real (anonymized) season and add the results. Until then, keep the "not validated on real data" note in docs/08.

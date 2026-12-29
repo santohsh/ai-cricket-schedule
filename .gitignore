@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+# ad-hoc outputs from local runs (committed samples live in examples/outputs/)
+/schedule.xlsx
+/schedule.json
+.DS_Store
