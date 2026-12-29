@@ -2,12 +2,24 @@
 
 A constraint-based scheduler for amateur cricket leagues. It's packaged as a **Claude skill**: a set of instructions plus a Python scheduling engine. It turns a league's format, team groups, grounds and games-per-day limits into a full season schedule covering fixtures, dates, time slots, grounds, home/away, off weeks and umpiring duties. Every schedule is checked against the league's rules before it's delivered.
 
-It was built in a short, AI-assisted development session. The domain expert (the league organizer) set the requirements and steered decisions, and Claude (Anthropic) drafted the design, wrote the code, and ran and checked the tests. See [docs/07-generative-ai-usage.md](docs/07-generative-ai-usage.md) and [docs/08-human-oversight-and-decisions.md](docs/08-human-oversight-and-decisions.md).
+## Background: Cricket Phoenix
 
-## Impact (reported by the league organizer)
-> Building the league schedule used to take **20–30 days** by hand. With this AI-assisted approach it takes **about 2 days**, with all checks and validations passed.
+Santohsh Bugatha founded Cricket Phoenix in 2011 and leads it as Founder and President. The league grew from 6 teams in 2012 to 80 teams. Since the COVID-19 pandemic it runs five tournaments a year, each averaging about 60 teams, and plays about 1,500 games a year.
 
-This figure is the organizer's own report from running the league. It isn't measured by anything in this repository. The repository's measured figures are the engine run times under [Sample results](#sample-results-from-reproducesh-during-packaging).
+Each tournament schedule runs to about 350 games. It is driven mainly by ground allocation and team requests, with umpiring duties, off weeks and home/away fairness on top. From 2022 to 2025, building one schedule took 20–30 days.
+
+In late 2025, Santohsh set out to automate this scheduling with generative AI, working with Claude (Anthropic) and OpenAI. **This repository is the Claude-built version** of that work. Santohsh owned the rules and the design decisions; Claude drafted the design, wrote and tested the code, and documented it. See [docs/07-generative-ai-usage.md](docs/07-generative-ai-usage.md) and [docs/08-human-oversight-and-decisions.md](docs/08-human-oversight-and-decisions.md).
+
+## Impact (reported by the league)
+
+| Measure | 2022–2025 (manual) | Since mid-2026 (AI-assisted) |
+|---|---|---|
+| Draft schedule ready | Part of a 20–30 day process | A few hours |
+| Schedule validated, reviewed and ready to publish | 20–30 days | 2–3 days |
+
+Across five tournaments a year, that is roughly 100–150 days of scheduling work reduced to about 10–15 days, worked out from the figures above. The 2–3 days include all validations and the human-in-the-loop review.
+
+These are the league's own reported results from real tournaments. The real inputs aren't in this repository: its sample leagues go up to 16 teams and 112 games, and its measured figures are the engine run times under [Sample results](#sample-results-from-reproducesh-during-packaging).
 
 > **Scope note.** This repository holds only what was actually built. Proposed work is marked as such and kept in [docs/09-limitations-and-roadmap.md](docs/09-limitations-and-roadmap.md). Defects found while preparing this repository are documented there too. They have not been fixed, so the code stays exactly as it was built.
 

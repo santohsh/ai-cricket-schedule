@@ -15,6 +15,8 @@ Names supplied by the league organizer during the project were replaced in the d
 | Two team names used in the organizer's examples | `Kestrels`, `Harbour XI` |
 | League name tied to the organizer's city | `Example Cricket League 2027` |
 
+The README names Cricket Phoenix and its founder at the repository owner's request. All example data stays anonymized.
+
 Other team names (Falcons, Eagles, Lions, …) and grounds B and C were invented placeholders from the start. The project contained no personal names, emails, phone numbers, addresses, credentials or API keys. Machine-specific file paths were removed from the console logs.
 
 ## Added during packaging (not part of the original project)
