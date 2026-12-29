@@ -21,7 +21,7 @@ Rule types:
 | 8 | Each team's games spread evenly across grounds (±1) | Soft (penalty 3 per prior game on that ground; imbalance ×10 in score) | scoring | "Ground balance per team (±1)" (WARN). Preferred and avoided grounds are excluded from this check |
 | 9 | Each ground hosts an even share of games | Soft (ground load term) | scoring | "Ground share of league games": WARN if utilization ratios differ by more than 0.15. Note: rules.md says ±1, but the code checks a 0.15 ratio spread |
 | 10 | Preferred ground favored (−8); avoided ground used only if needed (+150) | Soft (penalty) | scoring | Preferred: INFO with count. Avoided: PASS or FAIL |
-| 11 | Each team gets N off weeks, spread across the season | Assigned before construction (spread by count and group) | `assign_off_weeks` | Not checked. **Defect D2**: an off week can fall after the last game |
+| 11 | Each team gets N off weeks, spread across the season, inside it | Assigned before construction; an attempt that ends early is rebuilt with off weeks limited to weeks that had games; ranked in selection | `assign_off_weeks`, `schedule_attempt` | "Off weeks inside the season" (FAIL; defect D2 fixed) |
 | 12 | Umpiring duties = games played (2 umpires per game) | Exact (min-cost flow; going over quota costs 1000) | `assign_umpires` | "Umpiring duties = games played" (WARN) |
 | 13 | With other umpire counts, duties are scaled in proportion | Exact (quota by largest remainder) | `assign_umpires` | INFO note |
 | 14 | A team never umpires its own game, or a game at the same time as its own | Hard (no edge in the flow network) | `assign_umpires` | Implied by "Every umpiring slot filled" (FAIL if any unfilled) |

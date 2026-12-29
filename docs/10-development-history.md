@@ -15,5 +15,7 @@ A record of how the project actually unfolded.
 | 6. Home/away | Organizer: half home and half away; first-named team is home; "no guesswork" | Euler-orientation balancing; Match/Home/Away columns; balance check; "No guesswork" section in SKILL.md | 8 games → 4/4, 7 games → 4/3 |
 | 7. Escalating search | With fewer tries a repeat could still be chosen | Search up to 4 extra weeks; selection puts zero repeats first | 16-team at 100 and 150 tries: 0 repeats |
 | 8. Packaging | Portfolio request | Anonymization, 5 recreated scenarios + 10 edge cases, docs, reproduce script | Found D1–D4 (doc 06) |
+| 9. Fix D1 and D3 | Reviewer feedback | Search starts at min(estimate, max_weeks); comment corrected | e08 reports a FAIL instead of crashing |
+| 10. Fix D2 | Reviewer feedback | Rebuild early-finishing attempts with in-season off weeks; selection ranks off weeks and avoided grounds; new check | All samples pass; 16-team runs about 1 minute |
 
 Run times above are the ones observed in the sandbox at the time. The current figures are in the README.

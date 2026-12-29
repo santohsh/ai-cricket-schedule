@@ -22,7 +22,7 @@ Claude ran the engine after each change and changed the algorithm based on the r
 5. After the organizer added **home/away**: **Change:** Euler-orientation balancing, Match/Home/Away columns, a balance check and Home/Away columns in the summary. Tested on even and odd game counts.
 
 ## 7.4 Packaging (this repository)
-Claude also put together this repository from the project's record: anonymizing names, recreating the test configs, adding 10 edge cases, re-running everything, writing these docs, and checking each claim against the code. Packaging found 2 real defects (D1, D2), which are documented instead of fixed.
+Claude also put together this repository from the project's record: anonymizing names, recreating the test configs, adding 10 edge cases, re-running everything, writing these docs, and checking each claim against the code. Packaging found 2 real defects (D1, D2). They were documented first, then fixed in separate commits after a reviewer's feedback, with new checks and re-run results.
 
 ## 7.5 Where AI was deliberately *not* trusted
 - **Scheduling decisions are never made by the LLM.** `SKILL.md` says every fixture, ground, home/away choice and umpire must come from the script, and rows must never be edited by hand.

@@ -45,6 +45,6 @@ Decision: changes are made by editing `league_config.json` and re-running; `lock
 **Not yet done (recommended before claiming production use):**
 - Add an anonymized real-season run to this repository, so readers can reproduce the reported result.
 - Confirm the defaults with league officials (umpires per game, when teams umpire, number of off weeks).
-- Fix defects D1 and D2 and add the proposed test suite.
+- Add the proposed automated test suite. (Defects D1 and D2 are fixed.)
 
 The league reports that since mid-2026 a tournament schedule of about 350 games is drafted in a few hours and ready to publish in 2–3 days, including all validations and human review, down from 20–30 days in 2022–2025 (see the README's Impact section). Those real-season inputs and outputs aren't part of this repository, which contains only anonymized and synthetic examples.

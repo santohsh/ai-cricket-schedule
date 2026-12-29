@@ -1,6 +1,6 @@
 {
  "league_name": "Example Cricket League",
- "weeks": 4,
+ "weeks": 5,
  "games": 30,
  "sheets": {
   "Schedule": {
@@ -41,11 +41,11 @@
      "08:00",
      "Ground B",
      "B",
-     "Lions vs Leopards",
-     "Lions",
-     "Leopards",
+     "Jaguars vs Cougars",
+     "Jaguars",
+     "Cougars",
      "Ravens",
-     "Panthers"
+     "Lions"
     ],
     [
      3,
@@ -55,11 +55,11 @@
      "08:00",
      "Ground C",
      "B",
-     "Jaguars vs Tigers",
-     "Jaguars",
+     "Tigers vs Leopards",
      "Tigers",
-     "Ravens",
-     "Cougars"
+     "Leopards",
+     "Owls",
+     "Ravens"
     ],
     [
      4,
@@ -73,7 +73,7 @@
      "Eagles",
      "Hawks",
      "Kestrels",
-     "Cougars"
+     "Panthers"
     ],
     [
      5,
@@ -83,10 +83,10 @@
      "13:00",
      "Ground B",
      "B",
-     "Panthers vs Jaguars",
-     "Panthers",
-     "Jaguars",
+     "Leopards vs Lions",
      "Leopards",
+     "Lions",
+     "Jaguars",
      "Cougars"
     ],
     [
@@ -97,11 +97,11 @@
      "13:00",
      "Ground C",
      "A",
-     "Owls vs Falcons",
-     "Owls",
+     "Falcons vs Owls",
      "Falcons",
-     "Ravens",
-     "Tigers"
+     "Owls",
+     "Panthers",
+     "Jaguars"
     ],
     [
      7,
@@ -111,11 +111,11 @@
      "08:00",
      "Ground A",
      "B",
-     "Tigers vs Panthers",
+     "Cougars vs Tigers",
+     "Cougars",
      "Tigers",
-     "Panthers",
-     "Falcons",
-     "Cougars"
+     "Ravens",
+     "Panthers"
     ],
     [
      8,
@@ -125,11 +125,11 @@
      "08:00",
      "Ground B",
      "A",
-     "Eagles vs Owls",
-     "Eagles",
+     "Owls vs Kestrels",
      "Owls",
-     "Falcons",
-     "Cougars"
+     "Kestrels",
+     "Ravens",
+     "Panthers"
     ],
     [
      9,
@@ -138,12 +138,12 @@
      "Sun",
      "08:00",
      "Ground C",
-     "A",
-     "Hawks vs Kestrels",
-     "Hawks",
-     "Kestrels",
-     "Falcons",
-     "Leopards"
+     "B",
+     "Lions vs Jaguars",
+     "Lions",
+     "Jaguars",
+     "Eagles",
+     "Panthers"
     ],
     [
      10,
@@ -153,11 +153,11 @@
      "13:00",
      "Ground A",
      "B",
-     "Jaguars vs Lions",
+     "Jaguars vs Leopards",
      "Jaguars",
-     "Lions",
+     "Leopards",
      "Ravens",
-     "Tigers"
+     "Cougars"
     ],
     [
      11,
@@ -167,11 +167,11 @@
      "13:00",
      "Ground B",
      "A",
-     "Falcons vs Hawks",
-     "Falcons",
+     "Hawks vs Falcons",
      "Hawks",
-     "Eagles",
-     "Ravens"
+     "Falcons",
+     "Owls",
+     "Cougars"
     ],
     [
      12,
@@ -180,12 +180,12 @@
      "Sun",
      "13:00",
      "Ground C",
-     "B",
-     "Leopards vs Panthers",
-     "Leopards",
-     "Panthers",
+     "A",
+     "Kestrels vs Eagles",
      "Kestrels",
-     "Eagles"
+     "Eagles",
+     "Lions",
+     "Cougars"
     ],
     [
      13,
@@ -194,12 +194,12 @@
      "Sat",
      "08:00",
      "Ground A",
-     "B",
-     "Cougars vs Leopards",
-     "Cougars",
-     "Leopards",
-     "Falcons",
-     "Tigers"
+     "A",
+     "Ravens vs Owls",
+     "Ravens",
+     "Owls",
+     "Hawks",
+     "Lions"
     ],
     [
      14,
@@ -207,27 +207,27 @@
      "2027-01-16",
      "Sat",
      "08:00",
-     "Ground C",
+     "Ground B",
      "A",
-     "Ravens vs Eagles",
-     "Ravens",
+     "Eagles vs Falcons",
      "Eagles",
-     "Tigers",
-     "Panthers"
+     "Falcons",
+     "Lions",
+     "Leopards"
     ],
     [
      15,
      2,
      "2027-01-16",
      "Sat",
-     "13:00",
-     "Ground A",
-     "A",
-     "Hawks vs Ravens",
+     "08:00",
+     "Ground C",
+     "B",
+     "Panthers vs Cougars",
+     "Panthers",
+     "Cougars",
      "Hawks",
-     "Ravens",
-     "Eagles",
-     "Owls"
+     "Leopards"
     ],
     [
      16,
@@ -235,12 +235,12 @@
      "2027-01-16",
      "Sat",
      "13:00",
-     "Ground B",
+     "Ground A",
      "B",
-     "Tigers vs Cougars",
-     "Tigers",
+     "Cougars vs Lions",
      "Cougars",
-     "Eagles",
+     "Lions",
+     "Hawks",
      "Owls"
     ],
     [
@@ -249,27 +249,27 @@
      "2027-01-16",
      "Sat",
      "13:00",
-     "Ground C",
+     "Ground B",
      "B",
-     "Leopards vs Jaguars",
-     "Leopards",
-     "Jaguars",
-     "Eagles",
-     "Owls"
+     "Tigers vs Panthers",
+     "Tigers",
+     "Panthers",
+     "Falcons",
+     "Leopards"
     ],
     [
      18,
      2,
-     "2027-01-17",
-     "Sun",
-     "08:00",
-     "Ground A",
+     "2027-01-16",
+     "Sat",
+     "13:00",
+     "Ground C",
      "A",
-     "Falcons vs Eagles",
-     "Falcons",
+     "Eagles vs Ravens",
      "Eagles",
-     "Lions",
-     "Jaguars"
+     "Ravens",
+     "Hawks",
+     "Leopards"
     ],
     [
      19,
@@ -277,13 +277,13 @@
      "2027-01-17",
      "Sun",
      "08:00",
-     "Ground B",
-     "A",
-     "Kestrels vs Ravens",
-     "Kestrels",
-     "Ravens",
-     "Lions",
-     "Leopards"
+     "Ground A",
+     "B",
+     "Panthers vs Jaguars",
+     "Panthers",
+     "Jaguars",
+     "Eagles",
+     "Owls"
     ],
     [
      20,
@@ -291,12 +291,12 @@
      "2027-01-17",
      "Sun",
      "08:00",
-     "Ground C",
-     "B",
-     "Panthers vs Cougars",
-     "Panthers",
-     "Cougars",
-     "Lions",
+     "Ground B",
+     "A",
+     "Ravens vs Kestrels",
+     "Ravens",
+     "Kestrels",
+     "Eagles",
      "Leopards"
     ],
     [
@@ -304,14 +304,14 @@
      2,
      "2027-01-17",
      "Sun",
-     "13:00",
-     "Ground A",
+     "08:00",
+     "Ground C",
      "B",
-     "Cougars vs Jaguars",
-     "Cougars",
-     "Jaguars",
+     "Lions vs Tigers",
      "Lions",
-     "Panthers"
+     "Tigers",
+     "Eagles",
+     "Hawks"
     ],
     [
      22,
@@ -319,13 +319,13 @@
      "2027-01-17",
      "Sun",
      "13:00",
-     "Ground C",
+     "Ground A",
      "A",
-     "Ravens vs Falcons",
-     "Ravens",
-     "Falcons",
+     "Owls vs Eagles",
      "Owls",
-     "Panthers"
+     "Eagles",
+     "Kestrels",
+     "Jaguars"
     ],
     [
      23,
@@ -334,26 +334,26 @@
      "Sun",
      "13:00",
      "Ground B",
-     "A",
-     "Eagles vs Kestrels",
-     "Eagles",
+     "B",
+     "Lions vs Panthers",
+     "Lions",
+     "Panthers",
      "Kestrels",
-     "Owls",
-     "Panthers"
+     "Jaguars"
     ],
     [
      24,
-     3,
-     "2027-01-23",
-     "Sat",
-     "08:00",
-     "Ground A",
+     2,
+     "2027-01-17",
+     "Sun",
+     "13:00",
+     "Ground C",
      "A",
-     "Owls vs Ravens",
-     "Owls",
+     "Falcons vs Ravens",
+     "Falcons",
      "Ravens",
      "Kestrels",
-     "Leopards"
+     "Jaguars"
     ],
     [
      25,
@@ -361,27 +361,27 @@
      "2027-01-23",
      "Sat",
      "08:00",
-     "Ground C",
+     "Ground A",
      "B",
-     "Lions vs Tigers",
-     "Lions",
-     "Tigers",
-     "Kestrels",
-     "Hawks"
+     "Leopards vs Panthers",
+     "Leopards",
+     "Panthers",
+     "Falcons",
+     "Tigers"
     ],
     [
      26,
      3,
      "2027-01-23",
      "Sat",
-     "13:00",
+     "08:00",
      "Ground C",
      "A",
-     "Kestrels vs Owls",
+     "Kestrels vs Hawks",
      "Kestrels",
-     "Owls",
      "Hawks",
-     "Jaguars"
+     "Falcons",
+     "Cougars"
     ],
     [
      27,
@@ -390,12 +390,12 @@
      "Sat",
      "13:00",
      "Ground B",
-     "B",
-     "Lions vs Panthers",
-     "Lions",
-     "Panthers",
+     "A",
+     "Hawks vs Ravens",
      "Hawks",
-     "Jaguars"
+     "Ravens",
+     "Falcons",
+     "Tigers"
     ],
     [
      28,
@@ -403,13 +403,13 @@
      "2027-01-23",
      "Sat",
      "13:00",
-     "Ground A",
+     "Ground C",
      "B",
-     "Leopards vs Tigers",
+     "Cougars vs Leopards",
+     "Cougars",
      "Leopards",
-     "Tigers",
-     "Hawks",
-     "Jaguars"
+     "Kestrels",
+     "Tigers"
     ],
     [
      29,
@@ -418,26 +418,26 @@
      "Sun",
      "08:00",
      "Ground C",
-     "B",
-     "Cougars vs Lions",
-     "Cougars",
-     "Lions",
-     "Hawks",
-     "Jaguars"
-    ],
-    [
-     30,
-     4,
-     "2027-01-30",
-     "Sat",
-     "08:00",
-     "Ground B",
      "A",
      "Hawks vs Owls",
      "Hawks",
      "Owls",
-     "Kestrels",
-     "Falcons"
+     "Falcons",
+     "Tigers"
+    ],
+    [
+     30,
+     5,
+     "2027-02-06",
+     "Sat",
+     "08:00",
+     "Ground B",
+     "B",
+     "Jaguars vs Tigers",
+     "Jaguars",
+     "Tigers",
+     "Eagles",
+     "Owls"
     ]
    ]
   },
@@ -479,9 +479,9 @@
      3,
      5,
      0,
-     "4",
-     2,
+     "3",
      1,
+     2,
      2,
      0
     ],
@@ -495,8 +495,8 @@
      0,
      "5",
      2,
-     2,
      1,
+     2,
      0
     ],
     [
@@ -507,10 +507,10 @@
      2,
      5,
      0,
-     "3",
-     2,
-     2,
+     "2",
      1,
+     2,
+     2,
      0
     ],
     [
@@ -521,9 +521,9 @@
      3,
      5,
      0,
-     "2",
-     1,
+     "5",
      2,
+     1,
      2,
      0
     ],
@@ -536,8 +536,8 @@
      5,
      0,
      "1",
-     2,
      1,
+     2,
      2,
      0
     ],
@@ -549,7 +549,7 @@
      2,
      5,
      0,
-     "2",
+     "5",
      1,
      2,
      2,
@@ -563,9 +563,9 @@
      3,
      5,
      0,
-     "5",
-     2,
+     "3",
      1,
+     2,
      2,
      0
     ],
@@ -577,35 +577,35 @@
      3,
      5,
      0,
-     "4",
+     "1",
+     2,
+     2,
      1,
-     2,
-     2,
      0
     ],
     [
      "Jaguars",
      "B",
      5,
-     2,
      3,
+     2,
      5,
      0,
-     "3",
+     "4",
+     2,
      2,
      1,
-     2,
      0
     ],
     [
      "Leopards",
      "B",
      5,
-     3,
      2,
+     3,
      5,
      0,
-     "5",
+     "2",
      2,
      1,
      2,
@@ -619,7 +619,7 @@
      2,
      5,
      0,
-     "1",
+     "4",
      2,
      1,
      2,
@@ -637,21 +637,21 @@
    "rows": [
     [
      "Ground A",
-     10,
-     16,
-     "62%"
+     9,
+     20,
+     "45%"
     ],
     [
      "Ground B",
-     9,
-     16,
-     "56%"
+     10,
+     20,
+     "50%"
     ],
     [
      "Ground C",
      11,
-     16,
-     "69%"
+     20,
+     "55%"
     ]
    ]
   },
@@ -669,253 +669,253 @@
    "rows": [
     [
      "Cougars",
-     3,
-     1,
-     "2027-01-09",
-     "08:00",
-     "Ground C",
-     "Jaguars vs Tigers",
-     "Off week"
-    ],
-    [
-     "Cougars",
-     4,
-     1,
-     "2027-01-09",
-     "13:00",
-     "Ground A",
-     "Eagles vs Hawks",
-     "Off week"
-    ],
-    [
-     "Cougars",
      5,
      1,
      "2027-01-09",
      "13:00",
      "Ground B",
-     "Panthers vs Jaguars",
-     "Off week"
+     "Leopards vs Lions",
+     "Playing week"
     ],
     [
      "Cougars",
-     7,
+     10,
      1,
      "2027-01-10",
-     "08:00",
+     "13:00",
      "Ground A",
-     "Tigers vs Panthers",
-     "Off week"
+     "Jaguars vs Leopards",
+     "Playing week"
     ],
     [
      "Cougars",
-     8,
-     1,
-     "2027-01-10",
-     "08:00",
-     "Ground B",
-     "Eagles vs Owls",
-     "Off week"
-    ],
-    [
-     "Eagles",
      11,
      1,
      "2027-01-10",
      "13:00",
      "Ground B",
-     "Falcons vs Hawks",
+     "Hawks vs Falcons",
      "Playing week"
     ],
     [
-     "Eagles",
+     "Cougars",
      12,
      1,
      "2027-01-10",
      "13:00",
      "Ground C",
-     "Leopards vs Panthers",
+     "Kestrels vs Eagles",
      "Playing week"
     ],
     [
-     "Eagles",
-     15,
-     2,
-     "2027-01-16",
-     "13:00",
-     "Ground A",
-     "Hawks vs Ravens",
-     "Playing week"
-    ],
-    [
-     "Eagles",
-     16,
-     2,
-     "2027-01-16",
-     "13:00",
-     "Ground B",
-     "Tigers vs Cougars",
-     "Playing week"
-    ],
-    [
-     "Eagles",
-     17,
-     2,
-     "2027-01-16",
-     "13:00",
+     "Cougars",
+     26,
+     3,
+     "2027-01-23",
+     "08:00",
      "Ground C",
-     "Leopards vs Jaguars",
+     "Kestrels vs Hawks",
      "Playing week"
     ],
     [
-     "Falcons",
-     7,
-     1,
-     "2027-01-10",
-     "08:00",
-     "Ground A",
-     "Tigers vs Panthers",
-     "Playing week"
-    ],
-    [
-     "Falcons",
-     8,
-     1,
-     "2027-01-10",
-     "08:00",
-     "Ground B",
-     "Eagles vs Owls",
-     "Playing week"
-    ],
-    [
-     "Falcons",
+     "Eagles",
      9,
      1,
      "2027-01-10",
      "08:00",
      "Ground C",
-     "Hawks vs Kestrels",
+     "Lions vs Jaguars",
      "Playing week"
     ],
     [
-     "Falcons",
-     13,
+     "Eagles",
+     19,
      2,
-     "2027-01-16",
+     "2027-01-17",
      "08:00",
      "Ground A",
-     "Cougars vs Leopards",
+     "Panthers vs Jaguars",
+     "Playing week"
+    ],
+    [
+     "Eagles",
+     20,
+     2,
+     "2027-01-17",
+     "08:00",
+     "Ground B",
+     "Ravens vs Kestrels",
+     "Playing week"
+    ],
+    [
+     "Eagles",
+     21,
+     2,
+     "2027-01-17",
+     "08:00",
+     "Ground C",
+     "Lions vs Tigers",
+     "Playing week"
+    ],
+    [
+     "Eagles",
+     30,
+     5,
+     "2027-02-06",
+     "08:00",
+     "Ground B",
+     "Jaguars vs Tigers",
+     "Off week"
+    ],
+    [
+     "Falcons",
+     17,
+     2,
+     "2027-01-16",
+     "13:00",
+     "Ground B",
+     "Tigers vs Panthers",
      "Playing week"
     ],
     [
      "Falcons",
-     30,
-     4,
-     "2027-01-30",
+     25,
+     3,
+     "2027-01-23",
      "08:00",
+     "Ground A",
+     "Leopards vs Panthers",
+     "Off week"
+    ],
+    [
+     "Falcons",
+     26,
+     3,
+     "2027-01-23",
+     "08:00",
+     "Ground C",
+     "Kestrels vs Hawks",
+     "Off week"
+    ],
+    [
+     "Falcons",
+     27,
+     3,
+     "2027-01-23",
+     "13:00",
      "Ground B",
+     "Hawks vs Ravens",
+     "Off week"
+    ],
+    [
+     "Falcons",
+     29,
+     3,
+     "2027-01-24",
+     "08:00",
+     "Ground C",
      "Hawks vs Owls",
      "Off week"
     ],
     [
      "Hawks",
-     25,
-     3,
-     "2027-01-23",
+     13,
+     2,
+     "2027-01-16",
+     "08:00",
+     "Ground A",
+     "Ravens vs Owls",
+     "Off week"
+    ],
+    [
+     "Hawks",
+     15,
+     2,
+     "2027-01-16",
+     "08:00",
+     "Ground C",
+     "Panthers vs Cougars",
+     "Off week"
+    ],
+    [
+     "Hawks",
+     16,
+     2,
+     "2027-01-16",
+     "13:00",
+     "Ground A",
+     "Cougars vs Lions",
+     "Off week"
+    ],
+    [
+     "Hawks",
+     18,
+     2,
+     "2027-01-16",
+     "13:00",
+     "Ground C",
+     "Eagles vs Ravens",
+     "Off week"
+    ],
+    [
+     "Hawks",
+     21,
+     2,
+     "2027-01-17",
      "08:00",
      "Ground C",
      "Lions vs Tigers",
      "Off week"
     ],
     [
-     "Hawks",
-     26,
-     3,
-     "2027-01-23",
-     "13:00",
-     "Ground C",
-     "Kestrels vs Owls",
-     "Off week"
-    ],
-    [
-     "Hawks",
-     27,
-     3,
-     "2027-01-23",
+     "Jaguars",
+     5,
+     1,
+     "2027-01-09",
      "13:00",
      "Ground B",
-     "Lions vs Panthers",
-     "Off week"
-    ],
-    [
-     "Hawks",
-     28,
-     3,
-     "2027-01-23",
-     "13:00",
-     "Ground A",
-     "Leopards vs Tigers",
-     "Off week"
-    ],
-    [
-     "Hawks",
-     29,
-     3,
-     "2027-01-24",
-     "08:00",
-     "Ground C",
-     "Cougars vs Lions",
-     "Off week"
-    ],
-    [
-     "Jaguars",
-     18,
-     2,
-     "2027-01-17",
-     "08:00",
-     "Ground A",
-     "Falcons vs Eagles",
+     "Leopards vs Lions",
      "Playing week"
     ],
     [
      "Jaguars",
-     26,
-     3,
-     "2027-01-23",
+     6,
+     1,
+     "2027-01-09",
      "13:00",
      "Ground C",
-     "Kestrels vs Owls",
-     "Off week"
+     "Falcons vs Owls",
+     "Playing week"
     ],
     [
      "Jaguars",
-     27,
-     3,
-     "2027-01-23",
+     22,
+     2,
+     "2027-01-17",
+     "13:00",
+     "Ground A",
+     "Owls vs Eagles",
+     "Playing week"
+    ],
+    [
+     "Jaguars",
+     23,
+     2,
+     "2027-01-17",
      "13:00",
      "Ground B",
      "Lions vs Panthers",
-     "Off week"
+     "Playing week"
     ],
     [
      "Jaguars",
-     28,
-     3,
-     "2027-01-23",
+     24,
+     2,
+     "2027-01-17",
      "13:00",
-     "Ground A",
-     "Leopards vs Tigers",
-     "Off week"
-    ],
-    [
-     "Jaguars",
-     29,
-     3,
-     "2027-01-24",
-     "08:00",
      "Ground C",
-     "Cougars vs Lions",
-     "Off week"
+     "Falcons vs Ravens",
+     "Playing week"
     ],
     [
      "Kestrels",
@@ -929,73 +929,83 @@
     ],
     [
      "Kestrels",
-     12,
-     1,
-     "2027-01-10",
+     22,
+     2,
+     "2027-01-17",
      "13:00",
-     "Ground C",
-     "Leopards vs Panthers",
+     "Ground A",
+     "Owls vs Eagles",
+     "Playing week"
+    ],
+    [
+     "Kestrels",
+     23,
+     2,
+     "2027-01-17",
+     "13:00",
+     "Ground B",
+     "Lions vs Panthers",
      "Playing week"
     ],
     [
      "Kestrels",
      24,
-     3,
-     "2027-01-23",
-     "08:00",
-     "Ground A",
-     "Owls vs Ravens",
-     "Playing week"
-    ],
-    [
-     "Kestrels",
-     25,
-     3,
-     "2027-01-23",
-     "08:00",
+     2,
+     "2027-01-17",
+     "13:00",
      "Ground C",
-     "Lions vs Tigers",
+     "Falcons vs Ravens",
      "Playing week"
     ],
     [
      "Kestrels",
-     30,
-     4,
-     "2027-01-30",
+     28,
+     3,
+     "2027-01-23",
+     "13:00",
+     "Ground C",
+     "Cougars vs Leopards",
+     "Playing week"
+    ],
+    [
+     "Leopards",
+     14,
+     2,
+     "2027-01-16",
      "08:00",
      "Ground B",
-     "Hawks vs Owls",
+     "Eagles vs Falcons",
      "Off week"
     ],
     [
      "Leopards",
-     5,
-     1,
-     "2027-01-09",
-     "13:00",
-     "Ground B",
-     "Panthers vs Jaguars",
-     "Playing week"
-    ],
-    [
-     "Leopards",
-     9,
-     1,
-     "2027-01-10",
+     15,
+     2,
+     "2027-01-16",
      "08:00",
      "Ground C",
-     "Hawks vs Kestrels",
-     "Playing week"
+     "Panthers vs Cougars",
+     "Off week"
     ],
     [
      "Leopards",
-     19,
+     17,
      2,
-     "2027-01-17",
-     "08:00",
+     "2027-01-16",
+     "13:00",
      "Ground B",
-     "Kestrels vs Ravens",
-     "Playing week"
+     "Tigers vs Panthers",
+     "Off week"
+    ],
+    [
+     "Leopards",
+     18,
+     2,
+     "2027-01-16",
+     "13:00",
+     "Ground C",
+     "Eagles vs Ravens",
+     "Off week"
     ],
     [
      "Leopards",
@@ -1003,19 +1013,9 @@
      2,
      "2027-01-17",
      "08:00",
-     "Ground C",
-     "Panthers vs Cougars",
-     "Playing week"
-    ],
-    [
-     "Leopards",
-     24,
-     3,
-     "2027-01-23",
-     "08:00",
-     "Ground A",
-     "Owls vs Ravens",
-     "Playing week"
+     "Ground B",
+     "Ravens vs Kestrels",
+     "Off week"
     ],
     [
      "Lions",
@@ -1029,53 +1029,63 @@
     ],
     [
      "Lions",
-     18,
      2,
-     "2027-01-17",
-     "08:00",
-     "Ground A",
-     "Falcons vs Eagles",
-     "Off week"
-    ],
-    [
-     "Lions",
-     19,
-     2,
-     "2027-01-17",
+     1,
+     "2027-01-09",
      "08:00",
      "Ground B",
-     "Kestrels vs Ravens",
-     "Off week"
+     "Jaguars vs Cougars",
+     "Playing week"
     ],
     [
      "Lions",
-     20,
-     2,
-     "2027-01-17",
-     "08:00",
-     "Ground C",
-     "Panthers vs Cougars",
-     "Off week"
-    ],
-    [
-     "Lions",
-     21,
-     2,
-     "2027-01-17",
+     12,
+     1,
+     "2027-01-10",
      "13:00",
+     "Ground C",
+     "Kestrels vs Eagles",
+     "Playing week"
+    ],
+    [
+     "Lions",
+     13,
+     2,
+     "2027-01-16",
+     "08:00",
      "Ground A",
-     "Cougars vs Jaguars",
-     "Off week"
+     "Ravens vs Owls",
+     "Playing week"
+    ],
+    [
+     "Lions",
+     14,
+     2,
+     "2027-01-16",
+     "08:00",
+     "Ground B",
+     "Eagles vs Falcons",
+     "Playing week"
     ],
     [
      "Owls",
-     15,
-     2,
-     "2027-01-16",
+     3,
+     1,
+     "2027-01-09",
+     "08:00",
+     "Ground C",
+     "Tigers vs Leopards",
+     "Playing week"
+    ],
+    [
+     "Owls",
+     11,
+     1,
+     "2027-01-10",
      "13:00",
-     "Ground A",
-     "Hawks vs Ravens",
-     "Off week"
+     "Ground B",
+     "Hawks vs Falcons",
+     "Playing week"
     ],
     [
      "Owls",
@@ -1083,89 +1093,79 @@
      2,
      "2027-01-16",
      "13:00",
-     "Ground B",
-     "Tigers vs Cougars",
-     "Off week"
+     "Ground A",
+     "Cougars vs Lions",
+     "Playing week"
     ],
     [
      "Owls",
-     17,
-     2,
-     "2027-01-16",
-     "13:00",
-     "Ground C",
-     "Leopards vs Jaguars",
-     "Off week"
-    ],
-    [
-     "Owls",
-     22,
+     19,
      2,
      "2027-01-17",
-     "13:00",
-     "Ground C",
-     "Ravens vs Falcons",
-     "Off week"
+     "08:00",
+     "Ground A",
+     "Panthers vs Jaguars",
+     "Playing week"
     ],
     [
      "Owls",
-     23,
-     2,
-     "2027-01-17",
-     "13:00",
+     30,
+     5,
+     "2027-02-06",
+     "08:00",
      "Ground B",
-     "Eagles vs Kestrels",
+     "Jaguars vs Tigers",
      "Off week"
     ],
     [
      "Panthers",
-     2,
+     4,
      1,
      "2027-01-09",
-     "08:00",
-     "Ground B",
-     "Lions vs Leopards",
-     "Playing week"
-    ],
-    [
-     "Panthers",
-     14,
-     2,
-     "2027-01-16",
-     "08:00",
-     "Ground C",
-     "Ravens vs Eagles",
-     "Playing week"
-    ],
-    [
-     "Panthers",
-     21,
-     2,
-     "2027-01-17",
      "13:00",
      "Ground A",
-     "Cougars vs Jaguars",
-     "Playing week"
+     "Eagles vs Hawks",
+     "Off week"
     ],
     [
      "Panthers",
-     22,
-     2,
-     "2027-01-17",
+     6,
+     1,
+     "2027-01-09",
      "13:00",
      "Ground C",
-     "Ravens vs Falcons",
-     "Playing week"
+     "Falcons vs Owls",
+     "Off week"
     ],
     [
      "Panthers",
-     23,
-     2,
-     "2027-01-17",
-     "13:00",
+     7,
+     1,
+     "2027-01-10",
+     "08:00",
+     "Ground A",
+     "Cougars vs Tigers",
+     "Off week"
+    ],
+    [
+     "Panthers",
+     8,
+     1,
+     "2027-01-10",
+     "08:00",
      "Ground B",
-     "Eagles vs Kestrels",
-     "Playing week"
+     "Owls vs Kestrels",
+     "Off week"
+    ],
+    [
+     "Panthers",
+     9,
+     1,
+     "2027-01-10",
+     "08:00",
+     "Ground C",
+     "Lions vs Jaguars",
+     "Off week"
     ],
     [
      "Ravens",
@@ -1174,7 +1174,7 @@
      "2027-01-09",
      "08:00",
      "Ground B",
-     "Lions vs Leopards",
+     "Jaguars vs Cougars",
      "Off week"
     ],
     [
@@ -1184,17 +1184,27 @@
      "2027-01-09",
      "08:00",
      "Ground C",
-     "Jaguars vs Tigers",
+     "Tigers vs Leopards",
      "Off week"
     ],
     [
      "Ravens",
-     6,
+     7,
      1,
-     "2027-01-09",
-     "13:00",
-     "Ground C",
-     "Owls vs Falcons",
+     "2027-01-10",
+     "08:00",
+     "Ground A",
+     "Cougars vs Tigers",
+     "Off week"
+    ],
+    [
+     "Ravens",
+     8,
+     1,
+     "2027-01-10",
+     "08:00",
+     "Ground B",
+     "Owls vs Kestrels",
      "Off week"
     ],
     [
@@ -1204,17 +1214,7 @@
      "2027-01-10",
      "13:00",
      "Ground A",
-     "Jaguars vs Lions",
-     "Off week"
-    ],
-    [
-     "Ravens",
-     11,
-     1,
-     "2027-01-10",
-     "13:00",
-     "Ground B",
-     "Falcons vs Hawks",
+     "Jaguars vs Leopards",
      "Off week"
     ],
     [
@@ -1229,43 +1229,43 @@
     ],
     [
      "Tigers",
-     6,
-     1,
-     "2027-01-09",
-     "13:00",
-     "Ground C",
-     "Owls vs Falcons",
-     "Playing week"
-    ],
-    [
-     "Tigers",
-     10,
-     1,
-     "2027-01-10",
-     "13:00",
-     "Ground A",
-     "Jaguars vs Lions",
-     "Playing week"
-    ],
-    [
-     "Tigers",
-     13,
-     2,
-     "2027-01-16",
+     25,
+     3,
+     "2027-01-23",
      "08:00",
      "Ground A",
+     "Leopards vs Panthers",
+     "Off week"
+    ],
+    [
+     "Tigers",
+     27,
+     3,
+     "2027-01-23",
+     "13:00",
+     "Ground B",
+     "Hawks vs Ravens",
+     "Off week"
+    ],
+    [
+     "Tigers",
+     28,
+     3,
+     "2027-01-23",
+     "13:00",
+     "Ground C",
      "Cougars vs Leopards",
-     "Playing week"
+     "Off week"
     ],
     [
      "Tigers",
-     14,
-     2,
-     "2027-01-16",
+     29,
+     3,
+     "2027-01-24",
      "08:00",
      "Ground C",
-     "Ravens vs Eagles",
-     "Playing week"
+     "Hawks vs Owls",
+     "Off week"
     ]
    ]
   },
@@ -1302,6 +1302,11 @@
      "OK"
     ],
     [
+     "Off weeks inside the season",
+     "PASS",
+     "Every team's off week falls within weeks 1-5"
+    ],
+    [
      "Ground rotation (no repeat before all grounds played)",
      "PASS",
      "OK"
@@ -1314,7 +1319,7 @@
     [
      "Ground share of league games",
      "PASS",
-     "Ground A: 10 games, Ground B: 9 games, Ground C: 11 games"
+     "Ground A: 9 games, Ground B: 10 games, Ground C: 11 games"
     ],
     [
      "Every umpiring slot filled",
@@ -1366,6 +1371,11 @@
    "details": "OK"
   },
   {
+   "check": "Off weeks inside the season",
+   "result": "PASS",
+   "details": "Every team's off week falls within weeks 1-5"
+  },
+  {
    "check": "Ground rotation (no repeat before all grounds played)",
    "result": "PASS",
    "details": "OK"
@@ -1378,7 +1388,7 @@
   {
    "check": "Ground share of league games",
    "result": "PASS",
-   "details": "Ground A: 10 games, Ground B: 9 games, Ground C: 11 games"
+   "details": "Ground A: 9 games, Ground B: 10 games, Ground C: 11 games"
   },
   {
    "check": "Every umpiring slot filled",

@@ -1,16 +1,17 @@
 Example Cricket League: 12 teams, 2 groups, 3 grounds
-Season: 4 weeks, 30 games, from 2027-01-09
+Season: 5 weeks, 30 games, from 2027-01-09
 [PASS] All fixtures scheduled: 30 games scheduled
 [PASS] No team double-booked: OK
 [PASS] Games-per-day limits: OK
 [PASS] Home/away balance (half home, half away): Every team has half its games at home (within 1 when its game count is odd)
 [PASS] No games in off week: OK
+[PASS] Off weeks inside the season: Every team's off week falls within weeks 1-5
 [PASS] Ground rotation (no repeat before all grounds played): OK
 [PASS] Ground balance per team (±1): OK
-[PASS] Ground share of league games: Ground A: 10 games, Ground B: 9 games, Ground C: 11 games
+[PASS] Ground share of league games: Ground A: 9 games, Ground B: 10 games, Ground C: 11 games
 [PASS] Every umpiring slot filled: OK
 [PASS] Umpiring duties = games played: OK
 [PASS] Request: Kestrels unavailable 2027-01-16: Met
 [INFO] Request: Eagles prefers Ground A: 2 of 5 games on preferred ground(s)
 Wrote examples/outputs/e09_locked_game.xlsx and examples/outputs/e09_locked_game.json
-exit code 0, 1.2 s
+exit code 0, 2.8 s

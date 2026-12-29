@@ -19,9 +19,9 @@ In late 2025, Santohsh set out to automate this scheduling with generative AI, w
 
 Across five tournaments a year, that is roughly 100–150 days of scheduling work reduced to about 10–15 days, worked out from the figures above. The 2–3 days include all validations and the human-in-the-loop review.
 
-These are the league's own reported results from real tournaments. The real inputs aren't in this repository: its sample leagues go up to 16 teams and 112 games, and its measured figures are the engine run times under [Sample results](#sample-results-from-reproducesh-during-packaging).
+These are the league's own reported results from real tournaments. The real inputs aren't in this repository: its sample leagues go up to 16 teams and 112 games, and its measured figures are the engine run times under [Sample results](#sample-results-from-reproducesh).
 
-> **Scope note.** This repository holds only what was actually built. Proposed work is marked as such and kept in [docs/09-limitations-and-roadmap.md](docs/09-limitations-and-roadmap.md). Defects found while preparing this repository are documented there too. They have not been fixed, so the code stays exactly as it was built.
+> **Scope note.** This repository holds only what was actually built. Proposed work is marked as such and kept in [docs/09-limitations-and-roadmap.md](docs/09-limitations-and-roadmap.md). Defects found while preparing this repository are documented in docs/06. They were then fixed in separate, labeled commits, so the history shows the original code and each fix.
 
 ---
 
@@ -33,7 +33,7 @@ These are the league's own reported results from real tournaments. The real inpu
 | Assigns dates, slots and grounds | Randomized greedy construction with scoring, many restarts, and the best attempt kept |
 | Strict ground rotation | A team doesn't repeat a ground until it has played on every ground, if another ground is available. A local swap repair runs, and extra weeks are added before a repeat is accepted |
 | Balanced grounds | Each team's games and the league's games are spread evenly across grounds |
-| Off weeks | Each team gets N off weeks (default 1), spread across the season |
+| Off weeks | Each team gets N off weeks (default 1), spread across the season and always inside it |
 | Umpiring | Umpiring duties equal games played. Assigned by a **min-cost network flow** that prefers off-week teams |
 | Home/away | First-named team is home. Each team has half its games at home, within 1. Assigned by pairing repeat fixtures and orienting the rest along **Euler circuits** |
 | Special requests | Unavailable dates and weeks, preferred and avoided grounds, fixed off week, per-team games-per-day limits, locked games |
@@ -95,19 +95,19 @@ Exit codes: `0` means a schedule was written (check the `Checks` sheet for FAIL 
 ### Use as a Claude skill
 Add the `skill/cricket-league-scheduler/` folder as a skill in Claude. Then ask for a league schedule. Claude asks for any missing inputs, confirms a summary, runs the engine, and reports the checks.
 
-## Sample results (from `./reproduce.sh` during packaging)
+## Sample results (from `./reproduce.sh`)
 
 Measured on a cloud workspace with 2 CPU cores, `--tries 300`, seed 7.
 
 | Config | Teams / games | Season | All checks | Run time |
 |---|---|---|---|---|
-| 01 small league | 12 / 30 | 4 weeks | PASS (1 INFO) | 1.3 s |
-| 02 double round robin + requests | 16 / 112 | 11 weeks | PASS (1 INFO) | 13.7 s |
-| 03 `off_week_only` umpiring | 16 / 112 | 11 weeks | **FAIL**: 61 umpiring slots unfilled (expected, see docs) | 13.4 s |
-| 04 one umpire per game | 16 / 112 | 11 weeks | PASS (2 INFO) | 13.6 s |
-| 05 odd game counts | 16 / 57 | 5 weeks | PASS (1 INFO) | 3.7 s |
+| 01 small league | 12 / 30 | 5 weeks | PASS (1 INFO) | 1.7 s |
+| 02 double round robin + requests | 16 / 112 | 11 weeks | PASS (1 INFO) | 61.9 s |
+| 03 `off_week_only` umpiring | 16 / 112 | 11 weeks | **FAIL**: 50 umpiring slots unfilled (expected, see docs) | 60.5 s |
+| 04 one umpire per game | 16 / 112 | 11 weeks | PASS (2 INFO) | 62.3 s |
+| 05 odd game counts | 16 / 57 | 6 weeks | PASS (1 INFO) | 4.6 s |
 
-These are the only performance figures in this repo. No benchmarks against other tools were run. Full results, including the 10 edge cases, are in [docs/06-validation-and-testing.md](docs/06-validation-and-testing.md).
+These are the only performance figures in this repo. No benchmarks against other tools were run. Run times rose from about 14 s to about 1 minute for the 16-team leagues after the off-week fix (D2), because the search now also requires every off week to fall inside the season. Full results, including the 10 edge cases, are in [docs/06-validation-and-testing.md](docs/06-validation-and-testing.md).
 
 ## Key design ideas
 
@@ -120,7 +120,8 @@ These are the only performance figures in this repo. No benchmarks against other
 
 Details are in [docs/09-limitations-and-roadmap.md](docs/09-limitations-and-roadmap.md).
 - Heuristic search: no proof of optimality, and the season can grow by up to 4 weeks to avoid ground repeats.
-- Two defects were found during packaging: a crash when `max_weeks` is below the estimate, and off weeks that can fall after the season ends.
+- Two defects found during packaging (a crash when `max_weeks` is below the estimate, and off weeks falling after the season ends) are fixed; see docs/06.
+- The 16-team sample leagues take about 1 minute; larger leagues will take longer. Run time hasn't been optimized.
 - Knockout stages and spreadsheet input are mentioned in the design but **not implemented**.
 - There's no automated unit test suite. Validation is the built-in checks plus the example runs.
 

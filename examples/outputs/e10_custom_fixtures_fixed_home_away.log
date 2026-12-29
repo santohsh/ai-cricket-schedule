@@ -5,6 +5,7 @@ Season: 2 weeks, 4 games, from 2027-01-09
 [PASS] Games-per-day limits: OK
 [PASS] Home/away balance (half home, half away): Every team has half its games at home (within 1 when its game count is odd)
 [PASS] No games in off week: OK
+[PASS] Off weeks inside the season: Every team's off week falls within weeks 1-2
 [PASS] Ground rotation (no repeat before all grounds played): OK
 [PASS] Ground balance per team (±1): OK
 [PASS] Ground share of league games: Ground A: 2 games, Ground B: 1 games, Ground C: 1 games

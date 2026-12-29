@@ -418,6 +418,11 @@
      "OK"
     ],
     [
+     "Off weeks inside the season",
+     "PASS",
+     "Every team's off week falls within weeks 1-2"
+    ],
+    [
      "Ground rotation (no repeat before all grounds played)",
      "PASS",
      "OK"
@@ -480,6 +485,11 @@
    "check": "No games in off week",
    "result": "PASS",
    "details": "OK"
+  },
+  {
+   "check": "Off weeks inside the season",
+   "result": "PASS",
+   "details": "Every team's off week falls within weeks 1-2"
   },
   {
    "check": "Ground rotation (no repeat before all grounds played)",

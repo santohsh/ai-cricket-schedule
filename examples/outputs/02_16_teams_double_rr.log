@@ -5,15 +5,16 @@ Season: 11 weeks, 112 games, from 2027-01-09
 [PASS] Games-per-day limits: OK
 [PASS] Home/away balance (half home, half away): Every team has half its games at home (within 1 when its game count is odd)
 [PASS] No games in off week: OK
+[PASS] Off weeks inside the season: Every team's off week falls within weeks 1-11
 [PASS] Ground rotation (no repeat before all grounds played): OK
 [PASS] Ground balance per team (±1): OK
-[PASS] Ground share of league games: Ground A: 38 games, Ground B: 36 games, Ground C: 38 games
+[PASS] Ground share of league games: Ground A: 39 games, Ground B: 35 games, Ground C: 38 games
 [PASS] Every umpiring slot filled: OK
 [PASS] Umpiring duties = games played: OK
 [PASS] Request: Kestrels unavailable 2027-01-16: Met
-[INFO] Request: Eagles prefers Ground A: 5 of 14 games on preferred ground(s)
+[INFO] Request: Eagles prefers Ground A: 4 of 14 games on preferred ground(s)
 [PASS] Request: Hawks avoids Ground B: Met
 [PASS] Request: Lions off week [2]: Met
 [PASS] Request: Tigers games per day {'Sat': 1, 'Sun': 2}: Applied as a hard limit
 Wrote examples/outputs/02_16_teams_double_rr.xlsx and examples/outputs/02_16_teams_double_rr.json
-exit code 0, 13.7 s
+exit code 0, 61.9 s

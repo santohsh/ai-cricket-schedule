@@ -280,6 +280,11 @@
      "OK"
     ],
     [
+     "Off weeks inside the season",
+     "FAIL",
+     "Kestrels: week 1 (season ends week 0); Falcons: week 1 (season ends week 0); Eagles: week 1 (season ends week 0); Hawks: week 1 (season ends week 0); Owls: week 1 (season ends week 0); Ravens: week 1 (season ends week 0); Lions: week 1 (season ends week 0); Tigers: week 1 (season ends week 0); Panthers: week 1 (season ends week 0); Jaguars: week 1 (season ends week 0); Leopards: week 1 (season ends week 0); Cougars: week 1 (season ends week 0)"
+    ],
+    [
      "Ground rotation (no repeat before all grounds played)",
      "PASS",
      "OK"
@@ -342,6 +347,11 @@
    "check": "No games in off week",
    "result": "PASS",
    "details": "OK"
+  },
+  {
+   "check": "Off weeks inside the season",
+   "result": "FAIL",
+   "details": "Kestrels: week 1 (season ends week 0); Falcons: week 1 (season ends week 0); Eagles: week 1 (season ends week 0); Hawks: week 1 (season ends week 0); Owls: week 1 (season ends week 0); Ravens: week 1 (season ends week 0); Lions: week 1 (season ends week 0); Tigers: week 1 (season ends week 0); Panthers: week 1 (season ends week 0); Jaguars: week 1 (season ends week 0); Leopards: week 1 (season ends week 0); Cougars: week 1 (season ends week 0)"
   },
   {
    "check": "Ground rotation (no repeat before all grounds played)",

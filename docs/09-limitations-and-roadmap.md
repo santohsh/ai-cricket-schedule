@@ -4,7 +4,7 @@
 
 **Defects** (details and suggested fixes in doc 06, §6.6):
 - ~~**D1**: crash (exit 1) when `max_weeks` is below the script's own estimate of weeks needed.~~ Fixed.
-- **D2**: an off week can fall after the last game, so that team effectively gets no in-season off week. No check catches it.
+- ~~**D2**: an off week can fall after the last game.~~ Fixed, with a new check. The fix made 16-team runs about four times slower (about 14 s to about 1 minute).
 - ~~**D3**: a code comment understates how many extra weeks the strict-rotation search may add.~~ Fixed.
 - **D4**: the ground-share rule text (±1) doesn't match the check (0.15 utilization spread).
 
@@ -34,7 +34,7 @@
 
 | Priority | Enhancement | Value |
 |---|---|---|
-| P0 | Fix D1–D4; add an "off week inside season" check | Correctness |
+| P0 | Fix D4 (align the ground-share rule text and check) | Correctness |
 | P0 | `pytest` suite + property-based tests + CI | Regression safety |
 | P1 | Optional CP-SAT (OR-Tools) model for timetabling, with the greedy result as a warm start; compare season length and penalties | Provably better or optimal schedules for larger leagues |
 | P1 | Knockout stage: reserve slots after the group stage, seeding rules | Covers the full season format |

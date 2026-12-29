@@ -3,7 +3,7 @@
 This file says exactly what was done when the project was turned into this repository, so readers can tell original work from packaging work.
 
 ## Unchanged from the project
-- `skill/cricket-league-scheduler/scripts/build_schedule.py`: **byte-for-byte as built**. Known defects are documented, not fixed (docs/06 §6.6).
+- `skill/cricket-league-scheduler/scripts/build_schedule.py`: as built, until the later fix commits for defects D1–D3 (docs/06 §6.6). Each fix is its own labeled commit.
 - The structure and wording of `SKILL.md`, `references/rules.md`, `references/input_schema.md` and `templates/league_config_example.json`, except for the name changes below.
 
 ## Anonymized
@@ -32,5 +32,5 @@ The commits for Dec 15 were rebuilt from the project record, not committed live.
 ## Before publishing: for the repository owner
 - [x] License: no open-source license; all rights reserved (see `LICENSE`).
 - [ ] Add your name and contact details to the README if you want them there.
-- [ ] Optional: fix D1–D4 in a separate, clearly labeled commit, so the history shows the original code and then the fixes.
+- [x] Fix D1–D3 in separate, labeled commits. (D4 is still open.)
 - [ ] Optional: add an anonymized real-season input and schedule to back up the Impact figure in the README.

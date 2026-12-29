@@ -11,7 +11,7 @@ Status key: **Built** = implemented and exercised in the examples. **Partial** =
 | F3 | Accept grounds with available days, time slots and blocked dates | Built | `League.__init__`, `week_slots` |
 | F4 | Accept season start date and league-wide blocked dates | Built | `week_slots` |
 | F5 | Accept games-per-team-per-day limits for each day of the week | Built | `League.limit` |
-| F6 | Give each team N off weeks (default 1), with optional fixed off weeks | Partial: an off week can fall after the season ends (defect D2) | `assign_off_weeks` |
+| F6 | Give each team N off weeks (default 1), inside the season, with optional fixed off weeks | Built (defect D2 fixed) | `assign_off_weeks`, `schedule_attempt` |
 | F7 | Umpiring duties per team = games played (with 2 umpires per game) | Built | `assign_umpires` |
 | F8 | Umpiring modes: `off_week_first`, `off_week_only`, `any_free`; distinct teams per game | Built | `assign_umpires` |
 | F9 | Strict ground rotation: no repeat until every ground is played, if another ground is available | Built (heuristic; reported if not met) | `schedule_attempt`, `repair_grounds`, `main` |
@@ -34,6 +34,6 @@ Status key: **Built** = implemented and exercised in the examples. **Partial** =
 | N3 | No guesswork / auditability | SKILL.md: ask for missing inputs, state defaults, never hand-edit rows, never claim a rule is met unless its check passed |
 | N4 | Clear input errors | Config errors exit with code 2 and a readable message (6 edge cases verified). A season too short for the fixtures is reported as a FAIL (defect D1, fixed) |
 | N5 | Minimal dependencies | Python standard library + `openpyxl` |
-| N6 | Run time | Seconds for typical leagues: 1.3 s (12 teams) to about 14 s (16 teams, double round robin) on 2 CPU cores. No formal performance target was set |
+| N6 | Run time | 1.7 s (12 teams) to about 1 minute (16 teams, double round robin) on 2 CPU cores. No formal performance target was set |
 | N7 | Privacy | No external calls, no credentials, no personal data needed. Team and ground names only |
 | N8 | Easy to change after delivery | Re-run from an updated config; locked games keep earlier weeks fixed |

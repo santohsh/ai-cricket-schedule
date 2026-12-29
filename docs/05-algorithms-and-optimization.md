@@ -19,7 +19,7 @@ Round robin: `itertools.combinations` over each group's teams, repeated `rounds`
 
 1. For W = estimate upward to `max_weeks`: run 40 attempts. If any attempt schedules every fixture, run the remaining `tries − 40` at that W. If the best score still includes a ground repeat, also run `tries/2` attempts at W+1.
 2. **Strict rotation escalation**: if no complete attempt is free of repeats, run `tries` more attempts at W+1, W+2, W+3 and W+4, stopping as soon as one is found.
-3. Sort attempts by (unscheduled count, repeat count, score).
+3. Sort attempts by (unscheduled count, repeat count, off weeks outside the season, avoided-ground games, score). The escalation in step 2 stops only when an attempt meets all of these.
 
 ## 5.4 One construction attempt (`schedule_attempt`)
 1. Assign off weeks (5.5).
@@ -45,7 +45,7 @@ Round robin: `itertools.combinations` over each group's teams, repeated `rounds`
 5. **Attempt score**: `10000 × unscheduled + 100 × repeats + 10 × imbalance + 20 × weeks used + 150 × avoided-ground games`.
 
 ## 5.5 Off-week assignment
-Fixed off weeks first. Then each team, in shuffled order, takes the week with the lowest `10 × teams already off + 4 × same-group teams off + 3 if the team is unavailable that week + noise`. This spreads umpiring capacity across weeks. Weeks are chosen from 1..W, which can be after the last game actually played (defect D2).
+Fixed off weeks first. Then each team, in shuffled order, takes the week with the lowest `10 × teams already off + 4 × same-group teams off + 3 if the team is unavailable that week + noise`. This spreads umpiring capacity across weeks. Weeks are chosen from 1..W. If the construction finishes before week W, the attempt is rebuilt once more (up to 3 times) with off weeks drawn only from the weeks that had games, keeping the same horizon W. An off week still outside the season adds 1000 to the score and fails a check. (This is the fix for defect D2.)
 
 ## 5.6 Umpire assignment: min-cost flow
 Network: **source → team → game → sink**.
@@ -55,7 +55,7 @@ Network: **source → team → game → sink**.
 
 Solved by **successive shortest augmenting paths using SPFA** (a Bellman-Ford variant, which handles the negative-cost reverse edges). With 2 umpires per game, total quota equals total demand, so the solution meets "duties = games played" exactly whenever the eligibility graph allows it.
 
-The top 8 timetables get umpires assigned, and the final pick uses `score + 500 × unfilled slots + 30 × quota deviation`, after unscheduled and repeat counts.
+The top 8 timetables get umpires assigned, and the final pick uses `score + 500 × unfilled slots + 30 × quota deviation`, after unscheduled count, repeat count, off weeks outside the season and avoided-ground games.
 
 ## 5.7 Home/away: Euler orientation
 1. For each pair that meets k times, orient ⌊k/2⌋×2 of those meetings alternately (A home, then B home). Every repeat pairing is then split evenly.

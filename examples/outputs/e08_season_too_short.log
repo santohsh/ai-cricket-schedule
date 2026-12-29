@@ -5,6 +5,7 @@ Season: 0 weeks, 0 games, from 2027-01-09
 [PASS] Games-per-day limits: OK
 [PASS] Home/away balance (half home, half away): Every team has half its games at home (within 1 when its game count is odd)
 [PASS] No games in off week: OK
+[FAIL] Off weeks inside the season: Kestrels: week 1 (season ends week 0); Falcons: week 1 (season ends week 0); Eagles: week 1 (season ends week 0); Hawks: week 1 (season ends week 0); Owls: week 1 (season ends week 0); Ravens: week 1 (season ends week 0); Lions: week 1 (season ends week 0); Tigers: week 1 (season ends week 0); Panthers: week 1 (season ends week 0); Jaguars: week 1 (season ends week 0); Leopards: week 1 (season ends week 0); Cougars: week 1 (season ends week 0)
 [PASS] Ground rotation (no repeat before all grounds played): OK
 [PASS] Ground balance per team (±1): OK
 [PASS] Ground share of league games: Ground A: 0 games, Ground B: 0 games, Ground C: 0 games
@@ -13,4 +14,4 @@ Season: 0 weeks, 0 games, from 2027-01-09
 [PASS] Request: Kestrels unavailable 2027-01-16: Met
 [INFO] Request: Eagles prefers Ground A: 0 of 0 games on preferred ground(s)
 Wrote examples/outputs/e08_season_too_short.xlsx and examples/outputs/e08_season_too_short.json
-exit code 0
+exit code 0, 0.2 s

@@ -191,10 +191,10 @@ class Attempt:
     pass
 
 
-def schedule_attempt(L, W, rng):
+def build_attempt(L, W, rng, off_horizon=None):
     A = Attempt()
     A.W = W
-    A.off = assign_off_weeks(L, W, rng)
+    A.off = assign_off_weeks(L, off_horizon or W, rng)
     remaining = list(L.fixtures)
     rng.shuffle(remaining)
     rem = defaultdict(int)
@@ -296,8 +296,34 @@ def schedule_attempt(L, W, rng):
     A.repeats = ev["repeats"]
     A.weeks_used = max((L.week_of(g["date"]) for g in games), default=0)
     A.gcap = dict(gcap)
+    A.avoid_used = ev["avoid"]
     A.score = (len(remaining) * 10000 + len(ev["repeats"]) * 100 + ev["imb"] * 10
                + A.weeks_used * 20 + ev["avoid"] * 150)
+    return A
+
+
+def off_weeks_outside(L, A):
+    """(team, week) pairs whose off week falls after the last week with a game."""
+    return [(t, w) for t in L.teams for w in sorted(A.off[t]) if w > A.weeks_used]
+
+
+def schedule_attempt(L, W, rng):
+    """One attempt whose off weeks all fall inside the season actually played.
+
+    Off weeks are chosen from weeks 1..W before construction, but the greedy can finish
+    early, leaving an off week after the last game. When that happens, rebuild with off
+    weeks drawn only from the weeks that had games, keeping the same season horizon W.
+    If that still fails, keep the attempt and let the score and the checks report it."""
+    A = build_attempt(L, W, rng)
+    for _ in range(3):
+        if A.unscheduled or not off_weeks_outside(L, A):
+            break
+        B = build_attempt(L, W, rng, off_horizon=A.weeks_used)
+        if B.unscheduled:
+            break
+        A = B
+    A.off_outside = off_weeks_outside(L, A)
+    A.score += len(A.off_outside) * 1000
     return A
 
 
@@ -586,6 +612,11 @@ def run_checks(L, A):
             if L.week_of(g["date"]) in A.off[t] and not g["locked"]]
     add("No games in off week", not offp, "; ".join(f"{t} on {g['date']}" for g, t in offp) or "OK")
 
+    out = off_weeks_outside(L, A)
+    add("Off weeks inside the season", not out,
+        "; ".join(f"{t}: week {w} (season ends week {A.weeks_used})" for t, w in out) or
+        f"Every team's off week falls within weeks 1-{A.weeks_used}")
+
     add("Ground rotation (no repeat before all grounds played)", not A.repeats,
         "; ".join(f"{t} repeats {gn} on {dd}" for t, gn, dd in A.repeats) or "OK")
 
@@ -784,19 +815,21 @@ def main():
             break
         best = scan
         W += 1
-    # strict ground rotation: if the best schedule still repeats a ground, keep searching
+    # strict ground rotation and in-season off weeks: if the best schedule still breaks
+    # either, keep searching
     # (up to four extra weeks) before accepting it
     W_used = W
     for extra in (1, 2, 3, 4):
-        if any(not a.unscheduled and not a.repeats for a in best) or W_used + extra > L.max_weeks:
+        if any(not a.unscheduled and not a.repeats and not a.off_outside and not a.avoid_used for a in best) \
+                or W_used + extra > L.max_weeks:
             break
         best += [schedule_attempt(L, W_used + extra, rng) for _ in range(args.tries)]
-    best.sort(key=lambda a: (len(a.unscheduled), len(a.repeats), a.score))
+    best.sort(key=lambda a: (len(a.unscheduled), len(a.repeats), len(a.off_outside), a.avoid_used, a.score))
     cands = best[:8]
     for a in cands:
         assign_umpires(L, a)
         a.total = a.score + a.ump_unfilled * 500 + a.ump_dev * 30
-    A = min(cands, key=lambda a: (len(a.unscheduled), len(a.repeats), a.total))
+    A = min(cands, key=lambda a: (len(a.unscheduled), len(a.repeats), len(a.off_outside), a.avoid_used, a.total))
     balance_home_away(L, A.games)
     checks = run_checks(L, A)
     tables = build_tables(L, A, checks)
