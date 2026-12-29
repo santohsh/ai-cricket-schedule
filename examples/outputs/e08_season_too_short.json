@@ -1,0 +1,382 @@
+{
+ "league_name": "Example Cricket League",
+ "weeks": 0,
+ "games": 0,
+ "sheets": {
+  "Schedule": {
+   "columns": [
+    "Game",
+    "Week",
+    "Date",
+    "Day",
+    "Time",
+    "Ground",
+    "Group",
+    "Match",
+    "Home team",
+    "Away team",
+    "Umpire 1",
+    "Umpire 2"
+   ],
+   "rows": []
+  },
+  "Team Summary": {
+   "columns": [
+    "Team",
+    "Group",
+    "Games played",
+    "Home",
+    "Away",
+    "Umpiring duties",
+    "Difference",
+    "Off week(s)",
+    "Games at Ground A",
+    "Games at Ground B",
+    "Games at Ground C",
+    "Ground repeats"
+   ],
+   "rows": [
+    [
+     "Kestrels",
+     "A",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Falcons",
+     "A",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Eagles",
+     "A",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Hawks",
+     "A",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Owls",
+     "A",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Ravens",
+     "A",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Lions",
+     "B",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Tigers",
+     "B",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Panthers",
+     "B",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Jaguars",
+     "B",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Leopards",
+     "B",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Cougars",
+     "B",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "Ground Summary": {
+   "columns": [
+    "Ground",
+    "Games",
+    "Slots in season",
+    "Use"
+   ],
+   "rows": [
+    [
+     "Ground A",
+     0,
+     0,
+     "0%"
+    ],
+    [
+     "Ground B",
+     0,
+     0,
+     "0%"
+    ],
+    [
+     "Ground C",
+     0,
+     0,
+     "0%"
+    ]
+   ]
+  },
+  "Umpiring Duties": {
+   "columns": [
+    "Team",
+    "Game",
+    "Week",
+    "Date",
+    "Time",
+    "Ground",
+    "Match",
+    "When"
+   ],
+   "rows": []
+  },
+  "Checks": {
+   "columns": [
+    "Check",
+    "Result",
+    "Details"
+   ],
+   "rows": [
+    [
+     "All fixtures scheduled",
+     "FAIL",
+     "30 not scheduled: Jaguars vs Cougars; Kestrels vs Hawks; Eagles vs Ravens; Panthers vs Cougars; Falcons vs Hawks; Kestrels vs Falcons; Tigers vs Panthers; Tigers vs Jaguars; Falcons vs Ravens; Panthers vs Leopards; Lions vs Panthers; Lions vs Tigers; Eagles vs Owls; Owls vs Ravens; Lions vs Cougars; Leopards vs Cougars; Falcons vs Eagles; Tigers vs Leopards; Kestrels vs Owls; Panthers vs Jaguars; Tigers vs Cougars; Hawks vs Ravens; Eagles vs Hawks; Kestrels vs Ravens; Lions vs Jaguars; Jaguars vs Leopards; Falcons vs Owls; Kestrels vs Eagles; Hawks vs Owls; Lions vs Leopards"
+    ],
+    [
+     "No team double-booked",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Games-per-day limits",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Home/away balance (half home, half away)",
+     "PASS",
+     "Every team has half its games at home (within 1 when its game count is odd)"
+    ],
+    [
+     "No games in off week",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Ground rotation (no repeat before all grounds played)",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Ground balance per team (\u00b11)",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Ground share of league games",
+     "PASS",
+     "Ground A: 0 games, Ground B: 0 games, Ground C: 0 games"
+    ],
+    [
+     "Every umpiring slot filled",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Umpiring duties = games played",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Request: Kestrels unavailable 2027-01-16",
+     "PASS",
+     "Met"
+    ],
+    [
+     "Request: Eagles prefers Ground A",
+     "INFO",
+     "0 of 0 games on preferred ground(s)"
+    ]
+   ]
+  }
+ },
+ "checks": [
+  {
+   "check": "All fixtures scheduled",
+   "result": "FAIL",
+   "details": "30 not scheduled: Jaguars vs Cougars; Kestrels vs Hawks; Eagles vs Ravens; Panthers vs Cougars; Falcons vs Hawks; Kestrels vs Falcons; Tigers vs Panthers; Tigers vs Jaguars; Falcons vs Ravens; Panthers vs Leopards; Lions vs Panthers; Lions vs Tigers; Eagles vs Owls; Owls vs Ravens; Lions vs Cougars; Leopards vs Cougars; Falcons vs Eagles; Tigers vs Leopards; Kestrels vs Owls; Panthers vs Jaguars; Tigers vs Cougars; Hawks vs Ravens; Eagles vs Hawks; Kestrels vs Ravens; Lions vs Jaguars; Jaguars vs Leopards; Falcons vs Owls; Kestrels vs Eagles; Hawks vs Owls; Lions vs Leopards"
+  },
+  {
+   "check": "No team double-booked",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Games-per-day limits",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Home/away balance (half home, half away)",
+   "result": "PASS",
+   "details": "Every team has half its games at home (within 1 when its game count is odd)"
+  },
+  {
+   "check": "No games in off week",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Ground rotation (no repeat before all grounds played)",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Ground balance per team (\u00b11)",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Ground share of league games",
+   "result": "PASS",
+   "details": "Ground A: 0 games, Ground B: 0 games, Ground C: 0 games"
+  },
+  {
+   "check": "Every umpiring slot filled",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Umpiring duties = games played",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Request: Kestrels unavailable 2027-01-16",
+   "result": "PASS",
+   "details": "Met"
+  },
+  {
+   "check": "Request: Eagles prefers Ground A",
+   "result": "INFO",
+   "details": "0 of 0 games on preferred ground(s)"
+  }
+ ]
+}

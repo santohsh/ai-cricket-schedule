@@ -3,9 +3,9 @@
 ## 9.1 Known limitations (existing code)
 
 **Defects** (details and suggested fixes in doc 06, §6.6):
-- **D1**: crash (exit 1) when `max_weeks` is below the script's own estimate of weeks needed.
+- ~~**D1**: crash (exit 1) when `max_weeks` is below the script's own estimate of weeks needed.~~ Fixed.
 - **D2**: an off week can fall after the last game, so that team effectively gets no in-season off week. No check catches it.
-- **D3**: a code comment understates how many extra weeks the strict-rotation search may add (it says 2; the loop allows 4).
+- ~~**D3**: a code comment understates how many extra weeks the strict-rotation search may add.~~ Fixed.
 - **D4**: the ground-share rule text (±1) doesn't match the check (0.15 utilization spread).
 
 **Algorithmic:**

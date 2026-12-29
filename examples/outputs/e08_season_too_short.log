@@ -1,8 +1,16 @@
-Traceback (most recent call last):
-  File "skill/cricket-league-scheduler/scripts/build_schedule.py", line 816, in <module>
-    main()
-    ~~~~^^
-  File "skill/cricket-league-scheduler/scripts/build_schedule.py", line 797, in main
-    A = min(cands, key=lambda a: (len(a.unscheduled), len(a.repeats), a.total))
-ValueError: min() iterable argument is empty
-exit code 1, 0.1 s
+Example Cricket League: 12 teams, 2 groups, 3 grounds
+Season: 0 weeks, 0 games, from 2027-01-09
+[FAIL] All fixtures scheduled: 30 not scheduled: Jaguars vs Cougars; Kestrels vs Hawks; Eagles vs Ravens; Panthers vs Cougars; Falcons vs Hawks; Kestrels vs Falcons; Tigers vs Panthers; Tigers vs Jaguars; Falcons vs Ravens; Panthers vs Leopards; Lions vs Panthers; Lions vs Tigers; Eagles vs Owls; Owls vs Ravens; Lions vs Cougars; Leopards vs Cougars; Falcons vs Eagles; Tigers vs Leopards; Kestrels vs Owls; Panthers vs Jaguars; Tigers vs Cougars; Hawks vs Ravens; Eagles vs Hawks; Kestrels vs Ravens; Lions vs Jaguars; Jaguars vs Leopards; Falcons vs Owls; Kestrels vs Eagles; Hawks vs Owls; Lions vs Leopards
+[PASS] No team double-booked: OK
+[PASS] Games-per-day limits: OK
+[PASS] Home/away balance (half home, half away): Every team has half its games at home (within 1 when its game count is odd)
+[PASS] No games in off week: OK
+[PASS] Ground rotation (no repeat before all grounds played): OK
+[PASS] Ground balance per team (±1): OK
+[PASS] Ground share of league games: Ground A: 0 games, Ground B: 0 games, Ground C: 0 games
+[PASS] Every umpiring slot filled: OK
+[PASS] Umpiring duties = games played: OK
+[PASS] Request: Kestrels unavailable 2027-01-16: Met
+[INFO] Request: Eagles prefers Ground A: 0 of 0 games on preferred ground(s)
+Wrote examples/outputs/e08_season_too_short.xlsx and examples/outputs/e08_season_too_short.json
+exit code 0

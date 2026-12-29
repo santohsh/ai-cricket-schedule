@@ -32,7 +32,7 @@ Status key: **Built** = implemented and exercised in the examples. **Partial** =
 | N1 | Deterministic and reproducible | Seeded RNG (`--seed`, default 7). Two runs with the same input produced byte-identical JSON during packaging |
 | N2 | Explainable output | Checks sheet with a reason for every FAIL or WARN; Team Summary shows games, home/away, duties and ground counts |
 | N3 | No guesswork / auditability | SKILL.md: ask for missing inputs, state defaults, never hand-edit rows, never claim a rule is met unless its check passed |
-| N4 | Clear input errors | Config errors exit with code 2 and a readable message (6 edge cases verified). One unhandled case exits with code 1 (defect D1) |
+| N4 | Clear input errors | Config errors exit with code 2 and a readable message (6 edge cases verified). A season too short for the fixtures is reported as a FAIL (defect D1, fixed) |
 | N5 | Minimal dependencies | Python standard library + `openpyxl` |
 | N6 | Run time | Seconds for typical leagues: 1.3 s (12 teams) to about 14 s (16 teams, double round robin) on 2 CPU cores. No formal performance target was set |
 | N7 | Privacy | No external calls, no credentials, no personal data needed. Team and ground names only |

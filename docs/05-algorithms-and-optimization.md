@@ -15,10 +15,10 @@ Stages 2 and 3 don't change dates or grounds, so they can't break stage-1 rules.
 Round robin: `itertools.combinations` over each group's teams, repeated `rounds` times, plus any `cross_group_fixtures`. Custom: the given list. Self-fixtures and unknown teams are rejected.
 
 ## 5.3 Season-length search
-`estimate_weeks` gives a lower bound: the larger of total fixtures ÷ slots per week, and the most fixtures any team has ÷ that team's weekly capacity. Off weeks are added on top. `main` then:
+`estimate_weeks` gives a lower bound, capped at `max_weeks`: the larger of total fixtures ÷ slots per week, and the most fixtures any team has ÷ that team's weekly capacity. Off weeks are added on top. `main` then:
 
 1. For W = estimate upward to `max_weeks`: run 40 attempts. If any attempt schedules every fixture, run the remaining `tries − 40` at that W. If the best score still includes a ground repeat, also run `tries/2` attempts at W+1.
-2. **Strict rotation escalation**: if no complete attempt is free of repeats, run `tries` more attempts at W+1, W+2, W+3 and W+4, stopping as soon as one is found. (The comment in the code says "one or two extra weeks", but the loop actually goes up to 4.)
+2. **Strict rotation escalation**: if no complete attempt is free of repeats, run `tries` more attempts at W+1, W+2, W+3 and W+4, stopping as soon as one is found.
 3. Sort attempts by (unscheduled count, repeat count, score).
 
 ## 5.4 One construction attempt (`schedule_attempt`)

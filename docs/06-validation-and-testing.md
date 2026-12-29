@@ -49,7 +49,7 @@ Why 03 fails: with only off-week teams allowed, a team can umpire at most the ga
 | e05 | Invalid umpire mode | Clear error | `CONFIG ERROR: Unknown umpire_mode 'random'`, exit 2 | ✅ |
 | e06 | Team scheduled against itself | Clear error | `CONFIG ERROR: Fixture of a team against itself: Owls`, exit 2 | ✅ |
 | e07 | No games-per-day limit for Sunday | Default 1, with warning | Schedule built; INFO "No games-per-day limit given for Sun; using 1." | ✅ |
-| e08 | `max_weeks: 1` (season too short) | FAIL "All fixtures scheduled" | **Unhandled `ValueError`, exit 1** | ❌ **Defect D1** |
+| e08 | `max_weeks: 1` (season too short) | FAIL "All fixtures scheduled" | FAIL lists all 30 fixtures; the single week is every team's off week. Exit 0. (Before the D1 fix: unhandled `ValueError`, exit 1) | ✅ fixed |
 | e09 | Locked game with locked umpires | Kept exactly | Game 1 = Kestrels vs Falcons, Ground A, Sat 08:00, umpires Lions and Tigers; all PASS | ✅ |
 | e10 | Custom fixtures + `fixed_home_away: true` | Given order kept | All 4 fixtures keep their given home team. WARN: Hawks (0 games) gets 1 duty because the tiny league leaves no other eligible umpire | ✅ correctly reported |
 
@@ -57,13 +57,13 @@ Why 03 fails: with only off-week teams allowed, a team can umpire at most the ga
 - **Determinism:** two runs of scenario 01 produced byte-identical JSON, matching the committed output.
 - **Off weeks inside the season:** a script compared each team's off week with the last week that has a game. Scenarios 01, 05, e07 and e09 each have 3–4 teams whose off week falls after the final game (**defect D2**). Scenarios 02–04 had none.
 
-## 6.6 Defects found (not fixed; the code is kept as built)
+## 6.6 Defects found during packaging
 
 | ID | Defect | Cause | Suggested fix (proposed) |
 |---|---|---|---|
-| D1 | Crash when `max_weeks` < estimated weeks | `main`'s search loop never runs, so `min()` gets an empty list | If no attempt was made, run one at `max_weeks`, or exit 2 with "season too short for the fixtures" |
+| D1 | Crash when `max_weeks` < estimated weeks | `main`'s search loop never runs, so `min()` gets an empty list | **Fixed:** the search starts at `min(estimate, max_weeks)`, so unplaced fixtures are reported by the checks |
 | D2 | An off week can fall after the last game | Off weeks are chosen from 1..W before construction; the season may end before week W | Limit off weeks to weeks that have games, or re-assign after construction; add a check |
-| D3 | Code comment says "one or two extra weeks"; the loop allows up to 4 | Comment not updated | Fix the comment |
+| D3 | Code comment says "one or two extra weeks"; the loop allows up to 4 | Comment not updated | **Fixed:** comment corrected |
 | D4 | rules.md says each ground's share is within ±1; the check uses a 0.15 utilization-ratio spread | Rule and check written separately | Align the rule text and the check |
 
 ## 6.7 Proposed test automation (not built)

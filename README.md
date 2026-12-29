@@ -90,7 +90,7 @@ python3 skill/cricket-league-scheduler/scripts/build_schedule.py \
 
 Options: `--tries N` (random restarts per season length, default 300), `--seed N` (default 7; the same seed and input give identical output), `--out` (xlsx path), `--json` (JSON path).
 
-Exit codes: `0` means a schedule was written (check the `Checks` sheet for FAIL or WARN lines), `2` means a config error with a readable message, and `1` means an unhandled error (see the known defects).
+Exit codes: `0` means a schedule was written (check the `Checks` sheet for FAIL or WARN lines), and `2` means a config error with a readable message.
 
 ### Use as a Claude skill
 Add the `skill/cricket-league-scheduler/` folder as a skill in Claude. Then ask for a league schedule. Claude asks for any missing inputs, confirms a summary, runs the engine, and reports the checks.

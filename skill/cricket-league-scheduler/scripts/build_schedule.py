@@ -769,7 +769,9 @@ def main():
         sys.exit(2)
 
     rng = random.Random(args.seed)
-    W = estimate_weeks(L)
+    # never start above max_weeks: a season too short for every fixture still gets
+    # a schedule, with the unplaced fixtures reported by the checks
+    W = min(estimate_weeks(L), L.max_weeks)
     best = []
     while W <= L.max_weeks:
         scan = [schedule_attempt(L, W, rng) for _ in range(min(args.tries, 40))]
@@ -783,7 +785,7 @@ def main():
         best = scan
         W += 1
     # strict ground rotation: if the best schedule still repeats a ground, keep searching
-    # (more tries at the same length, then one or two extra weeks) before accepting it
+    # (up to four extra weeks) before accepting it
     W_used = W
     for extra in (1, 2, 3, 4):
         if any(not a.unscheduled and not a.repeats for a in best) or W_used + extra > L.max_weeks:
