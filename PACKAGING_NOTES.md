@@ -24,6 +24,9 @@ Other team names (Falcons, Eagles, Lions, …) and grounds B and C were invented
 - `examples/edge_cases/e01–e10`: new edge-case configs, written to probe validation.
 - `examples/outputs/`: regenerated with the unchanged engine during packaging.
 
+## Commit history
+The commits for Dec 15 were rebuilt from the project record, not committed live. See docs/10 for how each version was recovered and checked. The Dec 29 commits are the packaging work.
+
 ## Before publishing: for the repository owner
 - [ ] Choose and add a `LICENSE` (none has been chosen).
 - [ ] Add your name and contact details to the README if you want them there.

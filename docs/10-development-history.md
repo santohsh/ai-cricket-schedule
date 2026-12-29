@@ -1,6 +1,8 @@
 # 10. Development history
 
-A record of how the project actually unfolded. Individual versions weren't committed to version control during the project; this page reconstructs the sequence from the project conversation.
+A record of how the project actually unfolded.
+
+**About this repository's commit history.** Versions weren't committed to version control while the project was built. The Git history was rebuilt afterwards from the project record: starting from the final code, every recorded edit was undone in reverse order to recover each earlier version. Each recovered version was then re-run on the original test configs and reproduced the output observed at the time (same season lengths, same ground repeats on the same dates, same request results). Author dates are when the work happened; committer dates are when the history was rebuilt. Names were anonymized in every commit.
 
 | Step | Trigger | What changed | Evidence at the time |
 |---|---|---|---|
