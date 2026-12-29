@@ -28,4 +28,4 @@ Other team names (Falcons, Eagles, Lions, …) and grounds B and C were invented
 - [ ] Choose and add a `LICENSE` (none has been chosen).
 - [ ] Add your name and contact details to the README if you want them there.
 - [ ] Optional: fix D1–D4 in a separate, clearly labeled commit, so the history shows the original code and then the fixes.
-- [ ] Optional: run on a real (anonymized) season and add the results. Until then, keep the "not validated on real data" note in docs/08.
+- [ ] Optional: add an anonymized real-season input and schedule to back up the Impact figure in the README.

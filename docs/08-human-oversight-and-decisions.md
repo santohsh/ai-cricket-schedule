@@ -43,8 +43,8 @@ Decision: changes are made by editing `league_config.json` and re-running; `lock
 - Determinism verified.
 
 **Not yet done (recommended before claiming production use):**
-- Run on the league's **real** inputs and have the organizer review the schedule line by line.
+- Add an anonymized real-season run to this repository, so readers can reproduce the reported result.
 - Confirm the defaults with league officials (umpires per game, when teams umpire, number of off weeks).
 - Fix defects D1 and D2 and add the proposed test suite.
 
-The project record doesn't show that the generated schedules were checked against a real season, so this repository doesn't claim it.
+The organizer reports using this AI-assisted approach for the league, cutting schedule preparation from 20–30 days to about 2 days with all checks passing (see the README's Impact section). Those real-season inputs and outputs aren't part of this repository, which contains only anonymized and synthetic examples.

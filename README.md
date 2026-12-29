@@ -4,6 +4,11 @@ A constraint-based scheduler for amateur cricket leagues. It's packaged as a **C
 
 It was built in a short, AI-assisted development session. The domain expert (the league organizer) set the requirements and steered decisions, and Claude (Anthropic) drafted the design, wrote the code, and ran and checked the tests. See [docs/07-generative-ai-usage.md](docs/07-generative-ai-usage.md) and [docs/08-human-oversight-and-decisions.md](docs/08-human-oversight-and-decisions.md).
 
+## Impact (reported by the league organizer)
+> Building the league schedule used to take **20–30 days** by hand. With this AI-assisted approach it takes **about 2 days**, with all checks and validations passed.
+
+This figure is the organizer's own report from running the league. It isn't measured by anything in this repository. The repository's measured figures are the engine run times under [Sample results](#sample-results-from-reproducesh-during-packaging).
+
 > **Scope note.** This repository holds only what was actually built. Proposed work is marked as such and kept in [docs/09-limitations-and-roadmap.md](docs/09-limitations-and-roadmap.md). Defects found while preparing this repository are documented there too. They have not been fixed, so the code stays exactly as it was built.
 
 ---
