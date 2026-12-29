@@ -1,0 +1,19 @@
+Example League - odd game counts: 16 teams, 2 groups, 3 grounds
+Season: 5 weeks, 57 games, from 2027-01-09
+[PASS] All fixtures scheduled: 57 games scheduled
+[PASS] No team double-booked: OK
+[PASS] Games-per-day limits: OK
+[PASS] Home/away balance (half home, half away): Every team has half its games at home (within 1 when its game count is odd)
+[PASS] No games in off week: OK
+[PASS] Ground rotation (no repeat before all grounds played): OK
+[PASS] Ground balance per team (±1): OK
+[PASS] Ground share of league games: Ground A: 19 games, Ground B: 18 games, Ground C: 20 games
+[PASS] Every umpiring slot filled: OK
+[PASS] Umpiring duties = games played: OK
+[PASS] Request: Kestrels unavailable 2027-01-16: Met
+[INFO] Request: Eagles prefers Ground A: 2 of 7 games on preferred ground(s)
+[PASS] Request: Hawks avoids Ground B: Met
+[PASS] Request: Lions off week [2]: Met
+[PASS] Request: Tigers games per day {'Sat': 1, 'Sun': 2}: Applied as a hard limit
+Wrote examples/outputs/05_odd_game_counts.xlsx and examples/outputs/05_odd_game_counts.json
+exit code 0, 3.7 s

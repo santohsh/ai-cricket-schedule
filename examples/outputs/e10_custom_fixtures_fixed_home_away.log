@@ -1,0 +1,16 @@
+Example Cricket League: 12 teams, 2 groups, 3 grounds
+Season: 2 weeks, 4 games, from 2027-01-09
+[PASS] All fixtures scheduled: 4 games scheduled
+[PASS] No team double-booked: OK
+[PASS] Games-per-day limits: OK
+[PASS] Home/away balance (half home, half away): Every team has half its games at home (within 1 when its game count is odd)
+[PASS] No games in off week: OK
+[PASS] Ground rotation (no repeat before all grounds played): OK
+[PASS] Ground balance per team (±1): OK
+[PASS] Ground share of league games: Ground A: 2 games, Ground B: 1 games, Ground C: 1 games
+[PASS] Every umpiring slot filled: OK
+[WARN] Umpiring duties = games played: Kestrels: played 2, umpires 1; Hawks: played 0, umpires 1
+[PASS] Request: Kestrels unavailable 2027-01-16: Met
+[INFO] Request: Eagles prefers Ground A: 1 of 2 games on preferred ground(s)
+Wrote examples/outputs/e10_custom_fixtures_fixed_home_away.xlsx and examples/outputs/e10_custom_fixtures_fixed_home_away.json
+exit code 0, 0.2 s

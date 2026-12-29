@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "skill/cricket-league-scheduler/scripts/build_schedule.py", line 816, in <module>
+    main()
+    ~~~~^^
+  File "skill/cricket-league-scheduler/scripts/build_schedule.py", line 797, in main
+    A = min(cands, key=lambda a: (len(a.unscheduled), len(a.repeats), a.total))
+ValueError: min() iterable argument is empty
+exit code 1, 0.1 s

@@ -1,0 +1,116 @@
+{
+  "league_name": "Example League - 16 teams double round robin",
+  "format": {
+    "type": "round_robin",
+    "rounds": 2,
+    "cross_group_fixtures": []
+  },
+  "groups": {
+    "A": [
+      "Kestrels",
+      "Falcons",
+      "Eagles",
+      "Hawks",
+      "Owls",
+      "Ravens",
+      "Kites",
+      "Robins"
+    ],
+    "B": [
+      "Lions",
+      "Tigers",
+      "Panthers",
+      "Jaguars",
+      "Leopards",
+      "Cougars",
+      "Pumas",
+      "Lynx"
+    ]
+  },
+  "grounds": [
+    {
+      "name": "Ground A",
+      "days": [
+        "Sat",
+        "Sun"
+      ],
+      "slots": [
+        "08:00",
+        "13:00"
+      ]
+    },
+    {
+      "name": "Ground B",
+      "days": [
+        "Sat",
+        "Sun"
+      ],
+      "slots": [
+        "08:00",
+        "13:00"
+      ]
+    },
+    {
+      "name": "Ground C",
+      "days": [
+        "Sat",
+        "Sun"
+      ],
+      "slots": [
+        "08:00",
+        "13:00"
+      ]
+    }
+  ],
+  "season_start": "2027-01-09",
+  "blocked_dates": [],
+  "games_per_team_per_day": {
+    "Sat": 2,
+    "Sun": 2
+  },
+  "umpires_per_game": 2,
+  "umpire_mode": "off_week_first",
+  "distinct_umpire_teams": true,
+  "off_weeks_per_team": 1,
+  "max_weeks": 40,
+  "special_requests": [
+    {
+      "team": "Kestrels",
+      "type": "unavailable_dates",
+      "dates": [
+        "2027-01-16"
+      ]
+    },
+    {
+      "team": "Eagles",
+      "type": "preferred_grounds",
+      "grounds": [
+        "Ground A"
+      ]
+    },
+    {
+      "team": "Hawks",
+      "type": "avoid_grounds",
+      "grounds": [
+        "Ground B"
+      ]
+    },
+    {
+      "team": "Lions",
+      "type": "off_week",
+      "weeks": [
+        2
+      ]
+    },
+    {
+      "team": "Tigers",
+      "type": "games_per_day",
+      "limits": {
+        "Sat": 1,
+        "Sun": 2
+      }
+    }
+  ],
+  "locked_games": [],
+  "notes": []
+}

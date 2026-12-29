@@ -1,0 +1,19 @@
+Example League - off_week_only umpiring: 16 teams, 2 groups, 3 grounds
+Season: 11 weeks, 112 games, from 2027-01-09
+[PASS] All fixtures scheduled: 112 games scheduled
+[PASS] No team double-booked: OK
+[PASS] Games-per-day limits: OK
+[PASS] Home/away balance (half home, half away): Every team has half its games at home (within 1 when its game count is odd)
+[PASS] No games in off week: OK
+[PASS] Ground rotation (no repeat before all grounds played): OK
+[PASS] Ground balance per team (±1): OK
+[PASS] Ground share of league games: Ground A: 38 games, Ground B: 36 games, Ground C: 38 games
+[FAIL] Every umpiring slot filled: 61 umpiring slots unfilled
+[WARN] Umpiring duties = games played: Kestrels: played 14, umpires 12; Falcons: played 14, umpires 12; Eagles: played 14, umpires 12; Hawks: played 14, umpires 12; Owls: played 14, umpires 12; Ravens: played 14, umpires 12; Kites: played 14, umpires 12; Robins: played 14, umpires 3; Lions: played 14, umpires 12; Tigers: played 14, umpires 3; Panthers: played 14, umpires 12; Jaguars: played 14, umpires 12; Leopards: played 14, umpires 1; Cougars: played 14, umpires 12; Pumas: played 14, umpires 12; Lynx: played 14, umpires 12
+[PASS] Request: Kestrels unavailable 2027-01-16: Met
+[INFO] Request: Eagles prefers Ground A: 5 of 14 games on preferred ground(s)
+[PASS] Request: Hawks avoids Ground B: Met
+[PASS] Request: Lions off week [2]: Met
+[PASS] Request: Tigers games per day {'Sat': 1, 'Sun': 2}: Applied as a hard limit
+Wrote examples/outputs/03_off_week_only_umpiring.xlsx and examples/outputs/03_off_week_only_umpiring.json
+exit code 0, 13.4 s

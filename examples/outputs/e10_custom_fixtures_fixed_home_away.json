@@ -1,0 +1,520 @@
+{
+ "league_name": "Example Cricket League",
+ "weeks": 2,
+ "games": 4,
+ "sheets": {
+  "Schedule": {
+   "columns": [
+    "Game",
+    "Week",
+    "Date",
+    "Day",
+    "Time",
+    "Ground",
+    "Group",
+    "Match",
+    "Home team",
+    "Away team",
+    "Umpire 1",
+    "Umpire 2"
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     "2027-01-09",
+     "Sat",
+     "08:00",
+     "Ground A",
+     "A",
+     "Eagles vs Kestrels",
+     "Eagles",
+     "Kestrels",
+     "Falcons",
+     "Lions"
+    ],
+    [
+     2,
+     1,
+     "2027-01-09",
+     "Sat",
+     "13:00",
+     "Ground B",
+     "A",
+     "Falcons vs Eagles",
+     "Falcons",
+     "Eagles",
+     "Kestrels",
+     "Tigers"
+    ],
+    [
+     3,
+     1,
+     "2027-01-10",
+     "Sun",
+     "08:00",
+     "Ground C",
+     "A",
+     "Kestrels vs Falcons",
+     "Kestrels",
+     "Falcons",
+     "Eagles",
+     "Hawks"
+    ],
+    [
+     4,
+     2,
+     "2027-01-16",
+     "Sat",
+     "08:00",
+     "Ground A",
+     "B",
+     "Lions vs Tigers",
+     "Lions",
+     "Tigers",
+     "Falcons",
+     "Eagles"
+    ]
+   ]
+  },
+  "Team Summary": {
+   "columns": [
+    "Team",
+    "Group",
+    "Games played",
+    "Home",
+    "Away",
+    "Umpiring duties",
+    "Difference",
+    "Off week(s)",
+    "Games at Ground A",
+    "Games at Ground B",
+    "Games at Ground C",
+    "Ground repeats"
+   ],
+   "rows": [
+    [
+     "Kestrels",
+     "A",
+     2,
+     1,
+     1,
+     1,
+     -1,
+     "2",
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     "Falcons",
+     "A",
+     2,
+     1,
+     1,
+     2,
+     0,
+     "2",
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     "Eagles",
+     "A",
+     2,
+     1,
+     1,
+     2,
+     0,
+     "2",
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     "Hawks",
+     "A",
+     0,
+     0,
+     0,
+     1,
+     1,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Owls",
+     "A",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Ravens",
+     "A",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Lions",
+     "B",
+     1,
+     1,
+     0,
+     1,
+     0,
+     "1",
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     "Tigers",
+     "B",
+     1,
+     0,
+     1,
+     1,
+     0,
+     "1",
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     "Panthers",
+     "B",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "2",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Jaguars",
+     "B",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "2",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Leopards",
+     "B",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "2",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Cougars",
+     "B",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1",
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "Ground Summary": {
+   "columns": [
+    "Ground",
+    "Games",
+    "Slots in season",
+    "Use"
+   ],
+   "rows": [
+    [
+     "Ground A",
+     2,
+     8,
+     "25%"
+    ],
+    [
+     "Ground B",
+     1,
+     8,
+     "12%"
+    ],
+    [
+     "Ground C",
+     1,
+     8,
+     "12%"
+    ]
+   ]
+  },
+  "Umpiring Duties": {
+   "columns": [
+    "Team",
+    "Game",
+    "Week",
+    "Date",
+    "Time",
+    "Ground",
+    "Match",
+    "When"
+   ],
+   "rows": [
+    [
+     "Eagles",
+     3,
+     1,
+     "2027-01-10",
+     "08:00",
+     "Ground C",
+     "Kestrels vs Falcons",
+     "Playing week"
+    ],
+    [
+     "Eagles",
+     4,
+     2,
+     "2027-01-16",
+     "08:00",
+     "Ground A",
+     "Lions vs Tigers",
+     "Off week"
+    ],
+    [
+     "Falcons",
+     1,
+     1,
+     "2027-01-09",
+     "08:00",
+     "Ground A",
+     "Eagles vs Kestrels",
+     "Playing week"
+    ],
+    [
+     "Falcons",
+     4,
+     2,
+     "2027-01-16",
+     "08:00",
+     "Ground A",
+     "Lions vs Tigers",
+     "Off week"
+    ],
+    [
+     "Hawks",
+     3,
+     1,
+     "2027-01-10",
+     "08:00",
+     "Ground C",
+     "Kestrels vs Falcons",
+     "Off week"
+    ],
+    [
+     "Kestrels",
+     2,
+     1,
+     "2027-01-09",
+     "13:00",
+     "Ground B",
+     "Falcons vs Eagles",
+     "Playing week"
+    ],
+    [
+     "Lions",
+     1,
+     1,
+     "2027-01-09",
+     "08:00",
+     "Ground A",
+     "Eagles vs Kestrels",
+     "Off week"
+    ],
+    [
+     "Tigers",
+     2,
+     1,
+     "2027-01-09",
+     "13:00",
+     "Ground B",
+     "Falcons vs Eagles",
+     "Off week"
+    ]
+   ]
+  },
+  "Checks": {
+   "columns": [
+    "Check",
+    "Result",
+    "Details"
+   ],
+   "rows": [
+    [
+     "All fixtures scheduled",
+     "PASS",
+     "4 games scheduled"
+    ],
+    [
+     "No team double-booked",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Games-per-day limits",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Home/away balance (half home, half away)",
+     "PASS",
+     "Every team has half its games at home (within 1 when its game count is odd)"
+    ],
+    [
+     "No games in off week",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Ground rotation (no repeat before all grounds played)",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Ground balance per team (\u00b11)",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Ground share of league games",
+     "PASS",
+     "Ground A: 2 games, Ground B: 1 games, Ground C: 1 games"
+    ],
+    [
+     "Every umpiring slot filled",
+     "PASS",
+     "OK"
+    ],
+    [
+     "Umpiring duties = games played",
+     "WARN",
+     "Kestrels: played 2, umpires 1; Hawks: played 0, umpires 1"
+    ],
+    [
+     "Request: Kestrels unavailable 2027-01-16",
+     "PASS",
+     "Met"
+    ],
+    [
+     "Request: Eagles prefers Ground A",
+     "INFO",
+     "1 of 2 games on preferred ground(s)"
+    ]
+   ]
+  }
+ },
+ "checks": [
+  {
+   "check": "All fixtures scheduled",
+   "result": "PASS",
+   "details": "4 games scheduled"
+  },
+  {
+   "check": "No team double-booked",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Games-per-day limits",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Home/away balance (half home, half away)",
+   "result": "PASS",
+   "details": "Every team has half its games at home (within 1 when its game count is odd)"
+  },
+  {
+   "check": "No games in off week",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Ground rotation (no repeat before all grounds played)",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Ground balance per team (\u00b11)",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Ground share of league games",
+   "result": "PASS",
+   "details": "Ground A: 2 games, Ground B: 1 games, Ground C: 1 games"
+  },
+  {
+   "check": "Every umpiring slot filled",
+   "result": "PASS",
+   "details": "OK"
+  },
+  {
+   "check": "Umpiring duties = games played",
+   "result": "WARN",
+   "details": "Kestrels: played 2, umpires 1; Hawks: played 0, umpires 1"
+  },
+  {
+   "check": "Request: Kestrels unavailable 2027-01-16",
+   "result": "PASS",
+   "details": "Met"
+  },
+  {
+   "check": "Request: Eagles prefers Ground A",
+   "result": "INFO",
+   "details": "1 of 2 games on preferred ground(s)"
+  }
+ ]
+}
