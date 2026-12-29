@@ -21,6 +21,25 @@ Across five tournaments a year, that is roughly 100–150 days of scheduling wor
 
 These are the league's own reported results from real tournaments. The real inputs aren't in this repository: its sample leagues go up to 16 teams and 112 games, and its measured figures are the engine run times under [Sample results](#sample-results-from-reproducesh).
 
+## Guide for reviewers
+
+Where to find each part of the work. A 10-minute tour: Background → Impact → architecture image → docs/08 → docs/06 → the commit history.
+
+| What you may want to assess | Where to look |
+|---|---|
+| Real-world problem and business context | [Background](#background-cricket-phoenix), [docs/01](docs/01-business-problem-and-objectives.md) |
+| Business impact | [Impact](#impact-reported-by-the-league) |
+| Requirements and rules, traced to the code | [docs/02](docs/02-requirements.md), [docs/03](docs/03-scheduling-rules-and-traceability.md) |
+| Solution architecture and data flow | [screenshots/architecture.png](screenshots/architecture.png), [docs/04](docs/04-architecture-and-data-flow.md) |
+| Algorithms and optimization | [docs/05](docs/05-algorithms-and-optimization.md): randomized greedy + repair, min-cost flow for umpires, Euler circuits for home/away |
+| How generative AI (Claude) was used | [docs/07](docs/07-generative-ai-usage.md) |
+| Ownership, decisions and human oversight | [docs/08](docs/08-human-oversight-and-decisions.md): what Santohsh decided, and the architecture decision records |
+| Judging the AI's output | [docs/06 §6.6](docs/06-validation-and-testing.md): defects found by testing, then fixed in separate labeled commits |
+| Testing and validation | [docs/06](docs/06-validation-and-testing.md), [examples/](examples/), `./reproduce.sh`. There is no automated unit test suite yet |
+| Real output | [Screenshots](#screenshots), [examples/outputs/](examples/outputs/) |
+| Responsible AI and limitations | [docs/08 §8.3](docs/08-human-oversight-and-decisions.md), [docs/09](docs/09-limitations-and-roadmap.md) |
+| How the project evolved | [docs/10](docs/10-development-history.md) and the commit history |
+
 > **Scope note.** This repository holds only what was actually built. Proposed work is marked as such and kept in [docs/09-limitations-and-roadmap.md](docs/09-limitations-and-roadmap.md). Defects found while preparing this repository are documented in docs/06. They were then fixed in separate, labeled commits, so the history shows the original code and each fix.
 
 ---
@@ -49,12 +68,14 @@ cricket-league-scheduler/
 ├── requirements.txt                   ← Python dependency (openpyxl)
 ├── reproduce.sh                       ← runs every example (added during packaging)
 ├── PACKAGING_NOTES.md                 ← what was anonymized, added or left unchanged
+├── LICENSE                            ← all rights reserved
+├── screenshots/                       ← architecture diagram and rendered Excel output
 ├── skill/cricket-league-scheduler/    ← the Claude skill, as built in the project
 │   ├── SKILL.md                       ← AI workflow instructions
 │   ├── references/rules.md            ← full scheduling rules
 │   ├── references/input_schema.md     ← config file format
 │   ├── templates/league_config_example.json
-│   └── scripts/build_schedule.py      ← scheduling engine (816 lines, Python 3)
+│   └── scripts/build_schedule.py      ← scheduling engine (851 lines, Python 3)
 ├── examples/
 │   ├── configs/                       ← 5 anonymized sample leagues
 │   ├── edge_cases/                    ← 10 edge-case configs
@@ -108,6 +129,26 @@ Measured on a cloud workspace with 2 CPU cores, `--tries 300`, seed 7.
 | 05 odd game counts | 16 / 57 | 6 weeks | PASS (1 INFO) | 4.6 s |
 
 These are the only performance figures in this repo. No benchmarks against other tools were run. Run times rose from about 14 s to about 1 minute for the 16-team leagues after the off-week fix (D2), because the search now also requires every off week to fall inside the season. Full results, including the 10 edge cases, are in [docs/06-validation-and-testing.md](docs/06-validation-and-testing.md).
+
+## Screenshots
+
+The images below show the real output for sample league 02 (16 teams, double round robin, 5 special requests), rendered from the generated Excel workbook.
+
+**Architecture: the AI handles the conversation; the engine makes every decision**
+
+![Solution architecture](screenshots/architecture.png)
+
+**Schedule sheet** (first 30 of 112 games): the first-named team is home, and two umpiring teams are assigned to every game.
+
+![Schedule sheet](screenshots/schedule-sheet.png)
+
+**Team summary:** every team plays 14 games, 7 home and 7 away, umpires 14 games, gets one off week inside the season, and never repeats a ground. Hawks has no games at Ground B, as it requested.
+
+![Team summary sheet](screenshots/team-summary-sheet.png)
+
+**Checks sheet:** every rule and special request, with its result.
+
+![Checks sheet](screenshots/checks-sheet.png)
 
 ## Key design ideas
 

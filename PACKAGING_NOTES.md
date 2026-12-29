@@ -22,6 +22,7 @@ Other team names (Falcons, Eagles, Lions, …) and grounds B and C were invented
 ## Added during packaging (not part of the original project)
 - `README.md`, everything in `docs/`, this file, `requirements.txt`, `.gitignore`.
 - `reproduce.sh`: a small runner for all examples.
+- `screenshots/`: the architecture diagram, and three sheets of sample 02's Excel output rendered with LibreOffice.
 - `examples/configs/02–05`: recreations of the configs used in the project's test runs, with anonymized names. `01` is the skill's template.
 - `examples/edge_cases/e01–e10`: new edge-case configs, written to probe validation.
 - `examples/outputs/`: regenerated with the unchanged engine during packaging.
