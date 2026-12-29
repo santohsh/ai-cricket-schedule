@@ -30,7 +30,7 @@ Other team names (Falcons, Eagles, Lions, …) and grounds B and C were invented
 The commits for Dec 15 were rebuilt from the project record, not committed live. See docs/10 for how each version was recovered and checked. The Dec 29 commits are the packaging work.
 
 ## Before publishing: for the repository owner
-- [ ] Choose and add a `LICENSE` (none has been chosen).
+- [x] License: no open-source license; all rights reserved (see `LICENSE`).
 - [ ] Add your name and contact details to the README if you want them there.
 - [ ] Optional: fix D1–D4 in a separate, clearly labeled commit, so the history shows the original code and then the fixes.
 - [ ] Optional: add an anonymized real-season input and schedule to back up the Impact figure in the README.

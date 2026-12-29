@@ -125,4 +125,4 @@ Details are in [docs/09-limitations-and-roadmap.md](docs/09-limitations-and-road
 - There's no automated unit test suite. Validation is the built-in checks plus the example runs.
 
 ## License
-No license has been chosen yet. Add one before publishing (see PACKAGING_NOTES.md).
+Copyright (c) 2026 Santohsh Bugatha. All rights reserved. The code and documents are shared for viewing and evaluation only. Using, copying, modifying or distributing them requires written permission. See [LICENSE](LICENSE).
